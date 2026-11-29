@@ -182,8 +182,6 @@ footer{color:var(--gray); font-size:.8rem; text-align:center; padding:18px 10px 
         <div id="sec-closed"></div>
       </details>
     </div>
-    <div class="secttl">Scheduling — rough-ins</div>
-    <div id="schedlist"></div>
     <div class="secttl">Clients &amp; volume of work</div>
     <div id="clientlist"></div>
     <div class="poweredby">Powered by <span class="pbpill"><img src="assets/sharma360-logo.png" alt="SHARMA360"></span></div>
@@ -326,18 +324,6 @@ function showList(){
     $("tab-submitted").addEventListener("click", () => setListTab("submitted"));
   }
   setListTab(LIST_TAB);
-  // Scheduling — rough-ins, in date order
-  const sl = $("schedlist"); sl.innerHTML = "";
-  (DATA.schedule || []).slice().sort((a, b) => a.date < b.date ? -1 : (a.date > b.date ? 1 : 0)).forEach(sch => {
-    const d = document.createElement("div");
-    d.className = "sched";
-    const chip = sch.status === "Done" ? "done" : (sch.status === "In progress" || sch.status === "Unconfirmed" ? "prog" : "scheduled");
-    d.innerHTML = `<div class="sdate">${sch.display}</div>
-      <div class="smain"><div class="saddr">${sch.address}</div>
-      <div class="sitem">${sch.item} · ${sch.client}${sch.note ? " · " + sch.note : ""}</div></div>
-      <span class="schip ${chip}">${sch.status.toUpperCase()}</span>`;
-    sl.appendChild(d);
-  });
   // Clients & volume (open + waiting + submitted; closed bids drop out)
   const byClient = {};
   DATA.jobs.filter(j => !["Won", "Lost", "Passed", "Declined"].includes(j.status)).forEach(j => {
