@@ -39,7 +39,19 @@ header .sp{flex:1;}
 .hbtn{background:var(--navy); color:#fff; border:1px solid #4763a3; border-radius:10px; padding:10px 14px; font-size:.9rem; min-height:44px;}
 /* ---------- layout ---------- */
 main{max-width:900px; margin:0 auto; padding:12px 10px 32px;}
-.secttl{font-size:1.12rem; font-weight:700; color:var(--dnavy); margin:16px 2px 8px;}
+.secttl{font-size:.95rem; font-weight:700; color:var(--dnavy); margin:14px 2px 4px; letter-spacing:.02em;}
+/* ---------- compact list rows ---------- */
+.row{display:block; width:100%; text-align:left; background:none; border:none; border-bottom:1px solid var(--line); border-left:3px solid transparent; padding:9px 6px 9px 9px; cursor:pointer; font:inherit; color:inherit;}
+.row.red{border-left-color:#b3261e;}
+.row.amber{border-left-color:#e07b00;}
+.r1{display:flex; align-items:baseline; gap:10px;}
+.rp{font-weight:700; font-size:1.02rem; color:var(--dnavy); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex:1; min-width:0;}
+.rdue{flex:none; font-weight:800; font-size:.9rem; color:var(--dnavy);}
+.rdue.red{color:#b3261e;}
+.rdue.amber{color:#9a6200;}
+.ramt{flex:none; font-weight:800; font-size:.95rem; color:#1f7a4d;}
+.rlab{flex:none; font-weight:700; font-size:.75rem; color:#fff; background:var(--navy); border-radius:5px; padding:2px 7px;}
+.r2{font-size:.8rem; color:var(--gray); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
 .secttl:first-child{margin-top:4px;}
 /* ---------- lock ---------- */
 #lock{max-width:420px; margin:8vh auto 0; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:28px 22px; text-align:center;}
@@ -71,8 +83,8 @@ main{max-width:900px; margin:0 auto; padding:12px 10px 32px;}
 .drawbtn{display:inline-block; margin-top:8px; background:var(--navy); color:#fff; border-radius:9px; padding:8px 13px; font-weight:600; font-size:.88rem; line-height:1.2;}
 .drawbtn.none{background:var(--page); color:var(--gray); border:1px solid var(--line);}
 .badge.label{background:var(--navy); color:#fff;}
-.listtabs{display:flex; gap:8px; margin:2px 0 10px;}
-.listtab{flex:1; padding:10px; font-size:.98rem; font-weight:700; border:2px solid var(--navy); border-radius:11px; background:#fff; color:var(--navy); cursor:pointer;}
+.listtabs{display:flex; gap:8px; margin:2px 0 6px;}
+.listtab{flex:1; padding:8px; font-size:.92rem; font-weight:700; border:2px solid var(--navy); border-radius:10px; background:#fff; color:var(--navy); cursor:pointer;}
 .listtab.on{background:var(--navy); color:#fff;}
 .listtab .tabn{font-weight:600; opacity:.75; font-size:.88rem;}
 .subblock{margin-top:7px; background:#eef7ee; border:1px solid #bfe3bf; border-radius:9px; padding:7px 10px; font-size:.87rem;}
@@ -94,8 +106,8 @@ details.closedwrap summary{cursor:pointer; list-style:none;}
 .schip.prog{background:var(--gold); color:#231a04;}
 .schip.scheduled{background:#fff; color:var(--navy); border:2px solid var(--navy);}
 /* ---------- clients ---------- */
-.client{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px; margin:0 0 8px;}
-.client h3{font-size:1.12rem; color:var(--dnavy);}
+.client{background:none; border:none; border-bottom:1px solid var(--line); padding:9px 6px; margin:0;}
+.client h3{font-size:1rem; color:var(--dnavy); display:inline;}
 .client .vol{display:flex; flex-wrap:wrap; gap:6px; margin-top:7px;}
 /* ---------- detail ---------- */
 #backbtn{background:none; border:none; color:var(--navy); font-size:1.05rem; font-weight:600; padding:10px 4px; min-height:44px;}
@@ -255,38 +267,44 @@ function dueClass(j){
   if(t - now <= 3 * 24 * 3600 * 1000) return "amber";
   return "";
 }
+function fmtDueShort(j){
+  if(j.due_et){
+    const d = new Date(j.due_et);
+    if(!isNaN(d)){
+      const MN = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+      const DN = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+      let h = d.getHours(); const ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12;
+      const mins = d.getMinutes();
+      return DN[d.getDay()] + " " + MN[d.getMonth()] + " " + d.getDate() + " · " + h + (mins ? ":" + String(mins).padStart(2, "0") : "") + " " + ap;
+    }
+  }
+  return j.due_label || "";
+}
+/* Compact list rows, not cards (Sanjay, 2026-11-29): line 1 = project +
+   DUE/amount on the right; line 2 = inline meta. No chips, no Drawings
+   button — drawings live on the job page. */
 function cardFor(j, i){
   const dc = dueClass(j);
   const b = document.createElement("button");
-  b.className = "card" + (dc === "red" ? " overdue" : dc === "amber" ? " duesoon" : "");
-  const n = (j.sheets || []).length;
-  const np = (j.drawings_pdfs || []).length;
-  const drawLabel = (n || np) ? `📐 Drawings (${[n ? n + (n > 1 ? " sheets" : " sheet") : "", np ? np + (np > 1 ? " PDFs" : " PDF") : ""].filter(Boolean).join(" + ")})` : "📐 Drawings — none on file";
-  const sub = j.submitted ? `<div class="subblock"><b>Submitted</b> ${j.submitted.date || ""}${j.submitted.how ? ` · ${j.submitted.how}` : ""}${j.submitted.amount ? ` · <b class="amt">${j.submitted.amount}</b>` : ""}${j.submitted.proof ? `<br>Proof: ${j.submitted.proof}` : ""}</div>` : "";
-  b.innerHTML = `<h3>${j.project}<span class="badge">${(j.status || "Pending").toUpperCase()}</span>${j.label ? `<span class="badge label">${j.label.toUpperCase()}</span>` : ""}</h3>
-    <div class="addr">${j.address} · ${j.client}</div>
-    <div class="minis">
-      <div class="mini"><b>${j.sf_living}</b> living SF</div>
-      <div class="mini"><b>${j.stories}</b> stories</div>
-      <div class="mini"><b>${j.service}</b> service</div>
-      <div class="mini"><b>${fmt(j.lights)}</b> lights</div>
-      <div class="mini"><b>${fmt(j.outlets)}</b> outlets</div>
-      <div class="mini"><b>${j.appliances}</b> appliances</div>
-    </div>
-    ${j.due_label ? `<div class="due ${dc}">Due: ${j.due_label}</div>` : ""}
-    ${j.waiting_on ? `<div class="waitline"><b>Waiting on:</b> ${j.waiting_on}</div>` : ""}
-    <div class="stage"><b>Stage:</b> ${j.stage}</div>
-    ${sub}
-    <span class="drawbtn ${(n || np) ? "" : "none"}" data-draw="1">${drawLabel}</span>
-    <div class="srcline">Source: ${j.source || "—"} · Synced ${j.last_synced || "—"}</div>`;
-  b.addEventListener("click", e => {
-    const toDraw = !!e.target.closest("[data-draw]");
-    showJob(i);
-    if(toDraw){
-      const p = document.getElementById("drawingspanel");
-      if(p) p.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  });
+  b.className = "row" + (dc ? " " + dc : "");
+  const sf = parseInt(String(j.sf_living).replace(/[^0-9]/g, ""), 10);
+  const oc = parseInt(String(j.outlets), 10);
+  const bits = [j.client];
+  if(sf) bits.push(sf.toLocaleString("en-US") + " SF");
+  if(j.lights) bits.push(fmt(j.lights) + " lights");
+  if(oc) bits.push(oc + " outlets");
+  let stat = "";
+  if(j.submitted) stat = "Submitted " + (j.submitted.date || "") + (j.submitted.how ? " · " + String(j.submitted.how).split(" — ")[0] : "");
+  else if(j.waiting_on) stat = "Waiting: " + j.waiting_on;
+  else stat = j.status || "";
+  if(stat) bits.push(stat);
+  let right = "";
+  if(j.submitted && j.submitted.amount) right = `<span class="ramt">${j.submitted.amount}</span>`;
+  else if(j.due_label) right = `<span class="rdue ${dc}">DUE ${fmtDueShort(j)}</span>`;
+  else if(j.label) right = `<span class="rlab">${j.label}</span>`;
+  b.innerHTML = `<div class="r1"><span class="rp">${j.project}</span>${right}</div>
+    <div class="r2">${bits.join(" · ")}</div>`;
+  b.addEventListener("click", () => showJob(i));
   return b;
 }
 function showList(){
@@ -338,14 +356,9 @@ function showList(){
     const c = byClient[name];
     const d = document.createElement("div");
     d.className = "client";
-    d.innerHTML = `${c.logo?`<img class="clientlogo" src="${c.logo}" alt="${name} logo" style="margin-bottom:8px">`:""}<h3>${name}</h3><div class="addr" style="color:var(--gray);font-size:.92rem">${c.contact}</div>
-      <div class="vol">
-        <div class="mini"><b>${c.jobs}</b> pending bid${c.jobs>1?"s":""}</div>
-        <div class="mini"><b>${c.sf.toLocaleString("en-US")}</b> total SF</div>
-        <div class="mini"><b>${c.lights.toLocaleString("en-US")}</b> lights</div>
-        <div class="mini"><b>${c.outlets.toLocaleString("en-US")}</b> outlets</div>
-      </div>
-      <div class="note">${c.names.join(" · ")}</div>`;
+    d.innerHTML = `${c.logo?`<img class="clientlogo" src="${c.logo}" alt="${name} logo" style="height:30px; vertical-align:middle; margin-right:8px">`:""}<h3>${name}</h3><span style="color:var(--gray);font-size:.82rem"> · ${c.contact}</span>
+      <div class="r2" style="white-space:normal">${c.jobs} bid${c.jobs>1?"s":""} · ${c.sf.toLocaleString("en-US")} SF · ${c.lights.toLocaleString("en-US")} lights · ${c.outlets.toLocaleString("en-US")} outlets</div>
+      <div class="note" style="margin-top:3px">${c.names.join(" · ")}</div>`;
     cl.appendChild(d);
   });
 }
