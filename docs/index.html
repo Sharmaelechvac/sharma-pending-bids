@@ -41,11 +41,15 @@ header .sp{flex:1;}
 main{max-width:900px; margin:0 auto; padding:12px 10px 32px;}
 .secttl{font-size:.95rem; font-weight:700; color:var(--dnavy); margin:14px 2px 4px; letter-spacing:.02em;}
 /* ---------- compact list rows ---------- */
-.row{display:block; width:100%; text-align:left; background:none; border:none; border-bottom:1px solid var(--line); border-left:3px solid transparent; padding:9px 6px 9px 9px; cursor:pointer; font:inherit; color:inherit;}
+.row{display:flex; align-items:center; gap:10px; width:100%; text-align:left; background:none; border:none; border-bottom:1px solid #c3cee2; border-left:3px solid transparent; padding:9px 6px 9px 9px; cursor:pointer; font:inherit; color:inherit;}
+.row:nth-child(even){background:rgba(38,67,135,.055);}
 .row.red{border-left-color:#b3261e;}
 .row.amber{border-left-color:#e07b00;}
+.rthumb{flex:none; width:34px; height:34px; border-radius:8px; object-fit:contain; background:#fff; border:1px solid var(--line); padding:2px;}
+.rthumb.ini{display:flex; align-items:center; justify-content:center; background:var(--navy); color:#fff; font-weight:800; font-size:.8rem; border:none; padding:0; letter-spacing:.03em;}
+.rmain{flex:1; min-width:0;}
 .r1{display:flex; align-items:baseline; gap:10px;}
-.rp{font-weight:700; font-size:1.02rem; color:var(--dnavy); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex:1; min-width:0;}
+.rp{font-weight:800; font-size:1.05rem; color:var(--dnavy); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex:1; min-width:0;}
 .rdue{flex:none; font-weight:800; font-size:.9rem; color:var(--dnavy);}
 .rdue.red{color:#b3261e;}
 .rdue.amber{color:#9a6200;}
@@ -302,8 +306,17 @@ function cardFor(j, i){
   if(j.submitted && j.submitted.amount) right = `<span class="ramt">${j.submitted.amount}</span>`;
   else if(j.due_label) right = `<span class="rdue ${dc}">DUE ${fmtDueShort(j)}</span>`;
   else if(j.label) right = `<span class="rlab">${j.label}</span>`;
-  b.innerHTML = `<div class="r1"><span class="rp">${j.project}</span>${right}</div>
-    <div class="r2">${bits.join(" · ")}</div>`;
+  /* Left anchor: the client's logo, else its initials in a navy square. */
+  let thumb;
+  if(j.client_logo) thumb = `<img class="rthumb" src="${j.client_logo}" alt="">`;
+  else {
+    const gen = ["inc", "llc", "lp", "llp", "corp", "corporation", "co", "company"];
+    const words = String(j.client || "").split(/\s+/).map(w => w.replace(/[^A-Za-z]/g, "")).filter(w => w && !gen.includes(w.toLowerCase()));
+    const ini = words.length > 1 ? (words[0][0] + words[1][0]) : (words[0] || "?").slice(0, 2);
+    thumb = `<span class="rthumb ini">${ini.toUpperCase()}</span>`;
+  }
+  b.innerHTML = `${thumb}<div class="rmain"><div class="r1"><span class="rp">${j.project}</span>${right}</div>
+    <div class="r2">${bits.join(" · ")}</div></div>`;
   b.addEventListener("click", () => showJob(i));
   return b;
 }
