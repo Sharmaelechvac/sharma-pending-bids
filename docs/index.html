@@ -71,6 +71,10 @@ main{max-width:900px; margin:0 auto; padding:16px 14px 40px;}
 .drawbtn{display:inline-block; margin-top:12px; background:var(--navy); color:#fff; border-radius:10px; padding:11px 16px; font-weight:600; font-size:.95rem; line-height:1.2;}
 .drawbtn.none{background:var(--page); color:var(--gray); border:1px solid var(--line);}
 .badge.label{background:var(--navy); color:#fff;}
+.listtabs{display:flex; gap:8px; margin:4px 0 14px;}
+.listtab{flex:1; padding:13px 10px; font-size:1.05rem; font-weight:700; border:2px solid var(--navy); border-radius:12px; background:#fff; color:var(--navy); cursor:pointer;}
+.listtab.on{background:var(--navy); color:#fff;}
+.listtab .tabn{font-weight:600; opacity:.75; font-size:.92rem;}
 .subblock{margin-top:10px; background:#eef7ee; border:1px solid #bfe3bf; border-radius:10px; padding:9px 12px; font-size:.92rem;}
 .subblock .amt{font-size:1.12rem;}
 .bigbanner{margin-top:12px; border-radius:12px; padding:14px 16px; font-size:1.3rem; font-weight:800; color:#fff; background:var(--navy); line-height:1.25;}
@@ -160,16 +164,24 @@ footer{color:var(--gray); font-size:.8rem; text-align:center; padding:18px 10px 
 
   <!-- LIST -->
   <div id="listview" style="display:none">
-    <div class="secttl">Due soon — open by due date</div>
-    <div id="sec-open"></div>
-    <div class="secttl" id="sec-waiting-ttl">Waiting on Sanjay</div>
-    <div id="sec-waiting"></div>
-    <div class="secttl" id="sec-submitted-ttl" style="display:none">Submitted</div>
-    <div id="sec-submitted"></div>
-    <details class="closedwrap" id="sec-closed-wrap" style="display:none">
-      <summary class="secttl">Won / Lost / Passed ▾</summary>
-      <div id="sec-closed"></div>
-    </details>
+    <!-- Pending and Submitted are two separate lists (Sanjay, 2026-11-29). -->
+    <div class="listtabs">
+      <button class="listtab on" id="tab-pending" data-tab="pending">Pending Bids <span class="tabn" id="tabn-pending"></span></button>
+      <button class="listtab" id="tab-submitted" data-tab="submitted">Submitted Bids <span class="tabn" id="tabn-submitted"></span></button>
+    </div>
+    <div id="panel-pending">
+      <div class="secttl">Due soon — open by due date</div>
+      <div id="sec-open"></div>
+      <div class="secttl" id="sec-waiting-ttl">Waiting on Sanjay</div>
+      <div id="sec-waiting"></div>
+    </div>
+    <div id="panel-submitted" style="display:none">
+      <div id="sec-submitted"></div>
+      <details class="closedwrap" id="sec-closed-wrap" style="display:none">
+        <summary class="secttl">Won / Lost / Passed ▾</summary>
+        <div id="sec-closed"></div>
+      </details>
+    </div>
     <div class="secttl">Scheduling — rough-ins</div>
     <div id="schedlist"></div>
     <div class="secttl">Clients &amp; volume of work</div>
@@ -192,6 +204,15 @@ footer{color:var(--gray); font-size:.8rem; text-align:center; padding:18px 10px 
 <script>
 "use strict";
 let DATA = null, CURRENT = null;
+/* Pending and Submitted are separate lists (Sanjay, 2026-11-29). */
+let LIST_TAB = "pending";
+function setListTab(t){
+  LIST_TAB = t;
+  $("panel-pending").style.display = t === "pending" ? "" : "none";
+  $("panel-submitted").style.display = t === "submitted" ? "" : "none";
+  $("tab-pending").classList.toggle("on", t === "pending");
+  $("tab-submitted").classList.toggle("on", t === "submitted");
+}
 const $ = id => document.getElementById(id);
 
 async function deriveKey(code, saltB64, iterations){
@@ -292,10 +313,19 @@ function showList(){
   fill("sec-open", groups.open, "Nothing open right now.");
   fill("sec-waiting", groups.waiting, "");
   $("sec-waiting-ttl").style.display = groups.waiting.length ? "" : "none";
-  fill("sec-submitted", groups.submitted, "");
-  $("sec-submitted-ttl").style.display = groups.submitted.length ? "" : "none";
+  fill("sec-submitted", groups.submitted, "No bids submitted yet.");
   fill("sec-closed", groups.closed, "");
   $("sec-closed-wrap").style.display = groups.closed.length ? "" : "none";
+  // Two separate lists: tab counts + active panel.
+  $("tabn-pending").textContent = "(" + (groups.open.length + groups.waiting.length) + ")";
+  $("tabn-submitted").textContent = "(" + groups.submitted.length + ")";
+  if(!$("tab-pending").dataset.wired){
+    $("tab-pending").dataset.wired = "1";
+    $("tab-submitted").dataset.wired = "1";
+    $("tab-pending").addEventListener("click", () => setListTab("pending"));
+    $("tab-submitted").addEventListener("click", () => setListTab("submitted"));
+  }
+  setListTab(LIST_TAB);
   // Scheduling — rough-ins, in date order
   const sl = $("schedlist"); sl.innerHTML = "";
   (DATA.schedule || []).slice().sort((a, b) => a.date < b.date ? -1 : (a.date > b.date ? 1 : 0)).forEach(sch => {
