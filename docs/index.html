@@ -72,6 +72,12 @@ main{max-width:900px; margin:0 auto; padding:16px 14px 40px;}
 .drawbtn.none{background:var(--page); color:var(--gray); border:1px solid var(--line);}
 .badge.label{background:var(--navy); color:#fff;}
 .subblock{margin-top:10px; background:#eef7ee; border:1px solid #bfe3bf; border-radius:10px; padding:9px 12px; font-size:.92rem;}
+.subblock .amt{font-size:1.12rem;}
+.bigbanner{margin-top:12px; border-radius:12px; padding:14px 16px; font-size:1.3rem; font-weight:800; color:#fff; background:var(--navy); line-height:1.25;}
+.bigbanner .bbk{display:block; font-size:.78rem; font-weight:700; letter-spacing:.14em; opacity:.85; margin-bottom:2px;}
+.bigbanner.red{background:#b3261e;}
+.bigbanner.amber{background:#b54708;}
+.bigbanner.sub{background:#1f7a4d;}
 details.closedwrap summary{cursor:pointer; list-style:none;}
 .empty-note{color:var(--gray); font-size:.92rem; padding:2px 2px 12px;}
 .sched{display:flex; align-items:center; gap:12px; background:var(--card); border:1px solid var(--line); border-left:6px solid var(--navy); border-radius:14px; padding:14px 16px; margin:0 0 10px; min-height:68px;}
@@ -235,7 +241,7 @@ function cardFor(j, i){
   const n = (j.sheets || []).length;
   const np = (j.drawings_pdfs || []).length;
   const drawLabel = (n || np) ? `📐 Drawings (${[n ? n + (n > 1 ? " sheets" : " sheet") : "", np ? np + (np > 1 ? " PDFs" : " PDF") : ""].filter(Boolean).join(" + ")})` : "📐 Drawings — none on file";
-  const sub = j.submitted ? `<div class="subblock"><b>Submitted</b> ${j.submitted.date || ""}${j.submitted.how ? ` · ${j.submitted.how}` : ""}${j.submitted.amount ? ` · <b>${j.submitted.amount}</b>` : ""}${j.submitted.proof ? `<br>Proof: ${j.submitted.proof}` : ""}</div>` : "";
+  const sub = j.submitted ? `<div class="subblock"><b>Submitted</b> ${j.submitted.date || ""}${j.submitted.how ? ` · ${j.submitted.how}` : ""}${j.submitted.amount ? ` · <b class="amt">${j.submitted.amount}</b>` : ""}${j.submitted.proof ? `<br>Proof: ${j.submitted.proof}` : ""}</div>` : "";
   b.innerHTML = `<h3>${j.project}<span class="badge">${(j.status || "Pending").toUpperCase()}</span>${j.label ? `<span class="badge label">${j.label.toUpperCase()}</span>` : ""}</h3>
     <div class="addr">${j.address} · ${j.client}</div>
     <div class="minis">
@@ -328,6 +334,26 @@ function showList(){
 function rowsHTML(pairs){
   return "<table>" + pairs.map(p => `<tr><td>${p[0]}</td><td>${p[1]}</td></tr>`).join("") + "</table>";
 }
+function fmtDateShort(iso){
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ""));
+  if(!m) return iso || "—";
+  const MN = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  return MN[parseInt(m[2], 10) - 1] + " " + parseInt(m[3], 10) + ", " + m[1];
+}
+/* Bid status as short labeled lines (Sanjay, 2026-11-29) — replaces the
+   old run-on Stage paragraph on the job page. */
+function statusLinesHTML(j){
+  const rows = [];
+  if(j.takeoff_date) rows.push(["Takeoff date", fmtDateShort(j.takeoff_date)]);
+  if(j.elec_check) rows.push(["Electrical check", j.elec_check]);
+  if(j.hvac_check) rows.push(["HVAC check", j.hvac_check]);
+  rows.push(["Status", j.status + (j.label ? ` · ${j.label}` : "") + (j.stage ? ` — ${j.stage}` : "")]);
+  rows.push(["Due", j.due_label || "—"]);
+  if(j.waiting_on) rows.push(["Waiting on", j.waiting_on]);
+  rows.push(["Source", j.source || "—"]);
+  rows.push(["Last synced", j.last_synced || "—"]);
+  return rowsHTML(rows);
+}
 function openPdfDataUri(uri){
   const b64 = String(uri).split(",").pop();
   const bin = atob(b64); const arr = new Uint8Array(bin.length);
@@ -360,7 +386,8 @@ function showJob(i){
     <h2 style="font-size:1.8rem;color:var(--dnavy)">${j.project}<span class="badge">${j.status.toUpperCase()}</span></h2>
     <div style="color:var(--gray)">${j.address}</div>
     ${j.client_logo?`<div class="joblogo"><img class="clientlogo" src="${j.client_logo}" alt="${j.client} logo"><div><b>${j.client}</b><br><span style="color:var(--gray);font-size:.9rem">Builder / client</span></div></div>`:""}
-    <div style="margin-top:4px"><b>Client:</b> ${j.client}<br><b>Contact:</b> ${j.contact}<br><b>Permit:</b> ${j.permit}<br><b>Takeoff:</b> ${j.takeoff_date} · <b>Stage:</b> ${j.stage}</div>
+    <div style="margin-top:4px"><b>Client:</b> ${j.client}<br><b>Contact:</b> ${j.contact}<br><b>Permit:</b> ${j.permit}</div>
+    ${j.submitted ? `<div class="bigbanner sub"><span class="bbk">SUBMITTED</span>${j.submitted.amount ? `<b>${j.submitted.amount}</b> · ` : ""}${j.submitted.date || ""}${j.submitted.how ? ` · ${j.submitted.how}` : ""}</div>` : (j.due_label ? `<div class="bigbanner ${dueClass(j)}"><span class="bbk">DUE</span>${j.due_label}</div>` : "")}
     <div class="tiles">
       <div class="tile"><div class="n">${j.sf_living}</div><div class="l">Living SF</div></div>
       <div class="tile"><div class="n">${j.sf_roof}</div><div class="l">Under Roof SF</div></div>
@@ -374,8 +401,8 @@ function showJob(i){
     </div>
     <button class="exportbtn" id="exportbtn">⬇ Export PDF bid sheet</button>
     <div class="panel" style="border-left:6px solid var(--gold)"><h3>Bid status</h3>
-      ${rowsHTML([["Status", j.status + (j.label ? ` · ${j.label}` : "")], ["Due", j.due_label || "—"], ["Waiting on", j.waiting_on || "—"], ["Source", j.source || "—"], ["Last synced", j.last_synced || "—"]])}
-      ${j.submitted ? `<div class="subblock"><b>Submitted</b> ${j.submitted.date || ""}${j.submitted.how ? ` · ${j.submitted.how}` : ""}${j.submitted.amount ? ` · <b>${j.submitted.amount}</b>` : ""}${j.submitted.proof ? `<br>Proof: ${j.submitted.proof}` : ""}</div>` : ""}</div>
+      ${statusLinesHTML(j)}
+      ${j.submitted ? `<div class="subblock"><b>Submitted</b> ${j.submitted.date || ""}${j.submitted.how ? ` · ${j.submitted.how}` : ""}${j.submitted.amount ? ` · <b class="amt">${j.submitted.amount}</b>` : ""}${j.submitted.proof ? `<br>Proof: ${j.submitted.proof}` : ""}</div>` : ""}</div>
     <div class="panel"><h3>Special notes — for bidding</h3>
       <ul class="clean">${(j.special_notes||[]).map(n => `<li>${n}</li>`).join("")}</ul></div>
     <div class="panel"><h3>Lights — breakdown</h3>${rowsHTML(j.lights_breakdown)}</div>
