@@ -1,10 +1,12 @@
 /* Pending Bids service worker — network-first so bid data is always fresh;
    the cached shell is only an offline fallback. */
-const CACHE = 'pending-bids-shell-v12';
+const CACHE = 'pending-bids-shell-v13';
 const SHELL = ['./', './index.html', './manifest.webmanifest',
   './assets/icon-192.png', './assets/icon-512.png',
   './assets/icon-maskable-512.png', './assets/apple-touch-icon.png',
-  './assets/sharma360-logo.png'];
+  './assets/sharma360-logo.png', './assets/logo-color.svg',
+  './fonts/BarlowSemiCondensed-Bold.ttf', './fonts/BarlowSemiCondensed-ExtraBold.ttf',
+  './fonts/Inter-Variable.ttf', './fonts/IBMPlexMono-Regular.ttf', './fonts/IBMPlexMono-Medium.ttf', './fonts/IBMPlexMono-SemiBold.ttf'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });

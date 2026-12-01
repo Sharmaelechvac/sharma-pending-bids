@@ -13,219 +13,210 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
 <title>Pending Bids — Sharma Electric &amp; HVAC</title>
 <style>
-:root{
-  --navy:#264387; --dnavy:#1a2f61; --gold:#F0A846; --ink:#1d2433; --gray:#5b6478;
-  --line:#dfe4ee; --page:#f4f6fb; --card:#ffffff;
+
+@font-face{font-family:'Barlow SC';src:url('fonts/BarlowSemiCondensed-Bold.ttf');font-weight:700}
+@font-face{font-family:'Barlow SC';src:url('fonts/BarlowSemiCondensed-ExtraBold.ttf');font-weight:800}
+@font-face{font-family:'Inter';src:url('fonts/Inter-Variable.ttf');font-weight:100 900}
+@font-face{font-family:'Plex Mono';src:url('fonts/IBMPlexMono-Regular.ttf');font-weight:400}
+@font-face{font-family:'Plex Mono';src:url('fonts/IBMPlexMono-Medium.ttf');font-weight:500}
+@font-face{font-family:'Plex Mono';src:url('fonts/IBMPlexMono-SemiBold.ttf');font-weight:600}
+:root{--navy:#264387;--dnavy:#1a2f61;--gold:#F0A846;--ink:#1d2433;--gray:#5b6478;--line:#dfe4ee;--page:#eef1f7}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Inter',-apple-system,'Segoe UI',Arial,sans-serif;background:var(--page);color:var(--ink);font-size:16px}
+button{font-family:inherit;cursor:pointer}
+header{background:#fff;border-bottom:3px solid var(--gold);display:flex;justify-content:space-between;align-items:center;padding:12px 26px;gap:14px}
+header img.logo{height:58px;width:auto}
+.headright{display:flex;align-items:center;gap:12px}
+.lockup{background:var(--dnavy);border-radius:6px;padding:9px 15px 10px}
+.lockup img{height:27px;width:auto;display:block}
+.lockup .row{display:flex;align-items:center;gap:9px;margin-top:4px}
+.lockup .app{font-family:'Barlow SC';font-weight:800;color:#fff;font-size:27px;letter-spacing:.04em;line-height:1}
+.lockup .bar{background:var(--gold);color:var(--dnavy);font-family:'Barlow SC';font-weight:700;font-size:11.5px;letter-spacing:.08em;padding:3px 7px;border-radius:3px;white-space:nowrap}
+.hbtn{background:#fff;color:var(--navy);border:1px solid var(--navy);border-radius:5px;padding:8px 13px;font-family:'Barlow SC';font-weight:700;font-size:14.5px;letter-spacing:.03em}
+.titlebar{display:flex;justify-content:space-between;align-items:flex-end;padding:24px 26px 16px}
+.titlebar h1{font-family:'Barlow SC';font-weight:800;color:var(--navy);font-size:44px;line-height:1}
+.titlebar .sub{color:var(--gray);font-size:15px;margin-top:4px}
+.titlebar .tz{color:var(--gray);font-size:14.5px}
+main{display:grid;grid-template-columns:460px minmax(0,1fr);gap:18px;padding:0 26px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:6px}
+.listcard{padding:16px 0 8px;position:sticky;top:14px;max-height:calc(100vh - 28px);overflow:auto}
+.listcard .tools{padding:0 16px 12px}
+.search{width:100%;border:1px solid #c9d2e4;border-radius:5px;padding:11px 13px;font-size:16px;font-family:'Inter'}
+.chips{display:flex;gap:7px;margin-top:11px;flex-wrap:wrap}
+.chip{border:1px solid var(--navy);color:var(--navy);background:#fff;border-radius:5px;padding:6px 12px;font-family:'Barlow SC';font-weight:700;font-size:14.5px;letter-spacing:.03em}
+.chip.on{background:var(--navy);color:#fff}
+.grp{font-family:'Barlow SC';font-weight:700;color:var(--gray);font-size:13.5px;letter-spacing:.1em;padding:12px 18px 4px}
+.entry{padding:12px 16px 11px 20px;border-top:1px solid var(--line);cursor:pointer;position:relative}
+.entry.sel{background:#e9eef8}
+.entry.sel:before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--gold)}
+.entry .nm{font-family:'Barlow SC';font-weight:700;color:var(--navy);font-size:19px;line-height:1.15}
+.entry .sb{color:var(--gray);font-size:13px;margin-top:2px;line-height:1.35}
+.entry .du{display:flex;justify-content:space-between;align-items:baseline;margin-top:4px;gap:8px}
+.entry .dt{font-family:'Plex Mono';font-weight:600;color:var(--navy);font-size:13.5px}
+.entry .dt.red{color:#b3232a}.entry .dt.amber{color:#9a6200}
+.entry .am{font-family:'Plex Mono';font-weight:600;color:#1f7a4d;font-size:14.5px;white-space:nowrap}
+.listfoot{text-align:center;color:var(--navy);font-weight:600;font-size:14px;padding:11px 0 5px;border-top:1px solid var(--line)}
+details.closedwrap summary{cursor:pointer;list-style:none}
+.sheet{display:flex;align-items:stretch;min-width:0;overflow:hidden}
+.sheetmain{flex:1;padding:24px 28px 28px;min-width:0}
+.tags{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tag{font-family:'Barlow SC';font-weight:700;font-size:14px;letter-spacing:.05em;padding:5px 11px;border-radius:4px;background:#f7e3bd;color:#7a5410}
+.tag.hot{background:var(--gold);color:var(--dnavy)}
+.tag.line{background:#fff;border:1.5px solid var(--gold);color:#9a6a14}
+.tag.grn{background:#e3f2e6;color:#1f7a4d}
+.expbtn{margin-left:auto;background:var(--navy);color:#fff;border:none;border-radius:5px;font-family:'Barlow SC';font-weight:700;font-size:14.5px;padding:8px 14px;letter-spacing:.03em}
+.sheetmain h2{font-family:'Barlow SC';font-weight:800;color:var(--navy);font-size:39px;line-height:1.05;margin-top:13px}
+.addr{font-size:16px;color:#333;margin-top:4px}
+.clientlogo{height:40px;width:auto;border:1px solid var(--line);border-radius:5px;background:#fff;padding:3px;vertical-align:middle;margin-right:8px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin-top:18px}
+.frow{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.frow .fl{color:var(--gray);width:112px;flex:none;font-size:14.5px;padding-top:1px}
+.frow .fv{color:var(--navy);font-weight:600;font-size:15px;line-height:1.4;overflow-wrap:anywhere;min-width:0}
+.scope{margin-top:18px}
+.scope h4{display:inline;font-size:16px;color:var(--ink)}
+.scope p{display:inline;font-size:16px;line-height:1.5;color:#222}
+.secttl{font-family:'Barlow SC';font-weight:700;color:var(--navy);font-size:18.5px;letter-spacing:.07em;margin-top:24px;padding-bottom:6px;border-bottom:3px solid var(--gold)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-top:13px}
+.tile{background:#f4f6fb;border-radius:6px;padding:13px 15px}
+.tile .n{font-family:'Plex Mono';font-weight:600;color:var(--navy);font-size:27px}
+.tile .l{color:var(--gray);font-size:11.5px;letter-spacing:.09em;margin-top:3px;font-weight:600}
+.cnote{margin-top:12px;font-size:15px;line-height:1.55;color:#222}
+.cnote b{font-family:'Plex Mono';font-weight:600;color:var(--gray);font-size:12.5px;letter-spacing:.06em}
+.thumbs{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.thumbs figure{width:128px;cursor:pointer}
+.thumbs img{width:128px;height:96px;object-fit:cover;border:1px solid var(--line);border-radius:5px;display:block}
+.thumbs figcaption{font-size:11.5px;color:var(--gray);margin-top:3px;line-height:1.3}
+.pdfbtn{display:inline-block;margin:8px 8px 0 0;background:var(--navy);color:#fff;border:none;border-radius:5px;padding:9px 13px;font-weight:600;font-size:14px}
+.tlitem{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--line)}
+.tlitem:last-child{border-bottom:none}
+.tlitem .sq{width:11px;height:11px;background:var(--gold);flex:none;margin-top:5px}
+.tlitem .when{font-family:'Plex Mono';font-weight:500;color:#44507a;font-size:13px}
+.tlitem .what{font-size:15px;line-height:1.5;margin-top:2px}
+.price{width:400px;flex:none;border-left:1px solid var(--line);padding:24px 26px 28px}
+.price .note{color:var(--gray);font-size:14px;line-height:1.5;margin-top:9px}
+.psect{font-family:'Barlow SC';font-weight:700;color:var(--navy);font-size:17.5px;letter-spacing:.06em;margin-top:20px;padding-bottom:6px;border-bottom:3px solid var(--gold)}
+.prow{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);gap:10px}
+.prow .pl{color:#3c4356;font-size:15px}
+.prow input{width:136px;text-align:right;font-family:'Plex Mono';font-weight:500;font-size:15.5px;color:var(--navy);border:1px solid #c9d2e4;border-radius:5px;padding:7px 9px;background:#fff}
+.prow .pv{font-family:'Plex Mono';font-weight:600;color:var(--navy);font-size:16px}
+.prow.total .pl{font-weight:700;color:var(--ink)}
+.gtotal{display:flex;align-items:center;gap:13px;margin-top:20px;flex-wrap:wrap}
+.gtotal .gl{color:var(--gray);font-size:12.5px;letter-spacing:.1em;font-weight:700;width:100%}
+.gtotal .gv{font-family:'Plex Mono';font-weight:600;color:var(--ink);font-size:40px;line-height:1}
+.savebtn{background:var(--gold);color:var(--dnavy);border:none;border-radius:5px;font-family:'Barlow SC';font-weight:800;font-size:17.5px;letter-spacing:.05em;padding:12px 26px}
+.savednote{color:var(--gray);font-size:12.5px;margin-top:9px;min-height:15px}
+.clients{margin:18px 26px 0;padding:20px 26px 10px}
+.client{border-bottom:1px solid var(--line);padding:10px 0}
+.client:last-child{border-bottom:none}
+.client h3{font-family:'Barlow SC';font-weight:700;color:var(--navy);font-size:19px;display:inline}
+.client .vol{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.client .mini{background:#f4f6fb;border:1px solid var(--line);border-radius:5px;padding:3px 8px;font-size:13px}
+.client .mini b{color:var(--navy)}
+.client .names{color:var(--gray);font-size:13px;margin-top:4px}
+.poweredby{display:flex;align-items:center;justify-content:center;gap:8px;margin:24px 0 10px;color:var(--gray);font-size:13px}
+.poweredby .pbpill{background:#1a2f61;border-radius:6px;padding:5px 9px;display:inline-flex;align-items:center}
+.poweredby .pbpill img{height:22px;width:auto;display:block}
+footer{text-align:center;color:var(--gray);font-size:13.5px;padding:4px 20px 28px}
+#lock{max-width:430px;margin:9vh auto;background:#fff;border:1px solid var(--line);border-radius:6px;padding:28px 24px;text-align:center}
+#lock h1{font-family:'Barlow SC';font-weight:800;color:var(--navy);font-size:32px}
+#lock p{color:var(--gray);font-size:15px;margin-top:6px}
+#pin{width:100%;font-size:26px;text-align:center;letter-spacing:8px;padding:13px;border:2px solid var(--line);border-radius:5px;margin:14px 0;font-family:'Plex Mono'}
+#pin:focus{outline:none;border-color:var(--navy)}
+.bigbtn{display:block;width:100%;background:var(--navy);color:#fff;border:none;border-radius:5px;padding:15px;font-size:18px;font-weight:600;min-height:54px}
+#lockerr{color:#b3261e;min-height:1.2em;font-size:14px;margin-top:10px}
+@media (max-width:1000px){
+  main{grid-template-columns:1fr;padding:0 13px}
+  .listcard{position:static;max-height:none}
+  .sheet{flex-direction:column}
+  .price{width:auto;border-left:none;border-top:1px solid var(--line)}
+  .fields{grid-template-columns:1fr}
+  .tiles{grid-template-columns:repeat(2,1fr)}
+  header{padding:9px 13px} header img.logo{height:40px}
+  .lockup{padding:7px 11px 8px}.lockup img{height:20px}.lockup .app{font-size:20px}
+  .headright{gap:7px}.hbtn{padding:6px 9px;font-size:13px}.lockup .bar{display:none}
+  .titlebar{padding:16px 13px 10px}.titlebar h1{font-size:32px}
+  .sheetmain{padding:18px 16px}.sheetmain h2{font-size:29px}
+  .clients{margin:14px 13px 0;padding:16px 16px 6px}
 }
-*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
-html{font-size:18px;}
-body{margin:0; font-family:-apple-system,"Segoe UI",Inter,Roboto,Arial,sans-serif; background:var(--page); color:var(--ink);}
-h1,h2,h3{font-family:"Barlow Semi Condensed",-apple-system,"Segoe UI",Arial,sans-serif; margin:0;}
-button{font-family:inherit; cursor:pointer;}
-/* ---------- header ---------- */
-header{background:var(--dnavy); color:#fff; padding:14px 16px; position:sticky; top:0; z-index:20;}
-header .row{display:flex; align-items:center; gap:10px; max-width:900px; margin:0 auto;}
-header .brand{font-family:"Barlow Semi Condensed",Arial,sans-serif; font-size:1.3rem; font-weight:700; letter-spacing:.5px;}
-header .brand span{color:var(--gold);}
-header .sub{font-size:.78rem; color:#c9d4ee; margin-top:1px;}
-.logochip{background:transparent; border-radius:10px; padding:5px 9px; display:flex; align-items:center; flex:none;}
-.logochip img{height:34px; width:auto; display:block;}
-.poweredby{display:flex; align-items:center; justify-content:center; gap:8px; margin:28px 0 12px; color:#5b6478; font-size:13px;}
-.poweredby .pbpill{background:#1a2f61; border-radius:8px; padding:5px 9px; display:inline-flex; align-items:center;}
-.poweredby .pbpill img{height:22px; width:auto; display:block;}
-.clientlogo{height:52px; width:auto; border:1px solid var(--line); border-radius:10px; background:#fff; padding:4px;}
-.joblogo{display:flex; align-items:center; gap:12px; margin:10px 0 2px;}
-header .sp{flex:1;}
-.hbtn{background:var(--navy); color:#fff; border:1px solid #4763a3; border-radius:10px; padding:10px 14px; font-size:.9rem; min-height:44px;}
-/* ---------- layout ---------- */
-main{max-width:900px; margin:0 auto; padding:12px 10px 32px;}
-.secttl{font-size:.95rem; font-weight:700; color:var(--dnavy); margin:14px 2px 4px; letter-spacing:.02em;}
-/* ---------- compact list rows ---------- */
-.row{display:flex; align-items:center; gap:10px; width:100%; text-align:left; background:none; border:none; border-bottom:1px solid #c3cee2; border-left:3px solid transparent; padding:9px 6px 9px 9px; cursor:pointer; font:inherit; color:inherit;}
-.row:nth-child(even){background:rgba(38,67,135,.055);}
-.row.red{border-left-color:#b3261e;}
-.row.amber{border-left-color:#e07b00;}
-.rthumb{flex:none; width:34px; height:34px; border-radius:8px; object-fit:contain; background:#fff; border:1px solid var(--line); padding:2px;}
-.rthumb.ini{display:flex; align-items:center; justify-content:center; background:var(--navy); color:#fff; font-weight:800; font-size:.8rem; border:none; padding:0; letter-spacing:.03em;}
-.rmain{flex:1; min-width:0;}
-.r1{display:flex; align-items:baseline; gap:10px;}
-.rp{font-weight:800; font-size:1.05rem; color:var(--dnavy); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex:1; min-width:0;}
-.rdue{flex:none; font-weight:800; font-size:.9rem; color:var(--dnavy);}
-.rdue.red{color:#b3261e;}
-.rdue.amber{color:#9a6200;}
-.ramt{flex:none; font-weight:800; font-size:.95rem; color:#1f7a4d;}
-.rlab{flex:none; font-weight:700; font-size:.75rem; color:#fff; background:var(--navy); border-radius:5px; padding:2px 7px;}
-.r2{font-size:.8rem; color:var(--gray); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-.secttl:first-child{margin-top:4px;}
-/* ---------- lock ---------- */
-#lock{max-width:420px; margin:8vh auto 0; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:28px 22px; text-align:center;}
-#lock h1{color:var(--dnavy); font-size:1.7rem;}
-#lock p{color:var(--gray); font-size:.95rem;}
-#pin{width:100%; font-size:1.6rem; text-align:center; letter-spacing:8px; padding:14px; border:2px solid var(--line); border-radius:12px; margin:14px 0;}
-#pin:focus{outline:none; border-color:var(--navy);}
-.bigbtn{display:block; width:100%; background:var(--navy); color:#fff; border:none; border-radius:12px; padding:16px; font-size:1.1rem; font-weight:600; min-height:56px;}
-.bigbtn:active{background:var(--dnavy);}
-#lockerr{color:#b3261e; min-height:1.2em; font-size:.9rem; margin-top:10px;}
-/* ---------- cards ---------- */
-.card{display:block; width:100%; text-align:left; background:var(--card); border:1px solid var(--line); border-left:5px solid var(--gold); border-radius:12px; padding:11px 12px; margin:0 0 8px; }
-.card h3{font-size:1.18rem; color:var(--dnavy); line-height:1.15;}
-.card .addr{color:var(--gray); font-size:.86rem; margin:1px 0 6px;}
-.minis{display:flex; flex-wrap:wrap; gap:6px;}
-.mini{background:var(--page); border:1px solid var(--line); border-radius:8px; padding:4px 8px; font-size:.82rem;}
-.mini b{color:var(--dnavy); font-size:.95rem;}
-.badge{display:inline-block; background:var(--gold); color:#231a04; font-weight:700; font-size:.7rem; border-radius:6px; padding:2px 7px; vertical-align:middle; margin-left:8px;}
-.stage{margin-top:6px; font-size:.85rem; color:var(--ink);}
-.stage b{color:var(--navy);}
-.card.overdue{border-left-color:#b3261e;}
-.card.duesoon{border-left-color:#e07b00;}
-.due{margin-top:6px; font-size:.93rem; font-weight:700; color:var(--dnavy);}
-.due.red{color:#b3261e;}
-.due.amber{color:#9a6200;}
-.waitline{margin-top:3px; font-size:.86rem;}
-.waitline b{color:var(--navy);}
-.srcline{margin-top:6px; font-size:.75rem; color:var(--gray);}
-.drawbtn{display:inline-block; margin-top:8px; background:var(--navy); color:#fff; border-radius:9px; padding:8px 13px; font-weight:600; font-size:.88rem; line-height:1.2;}
-.drawbtn.none{background:var(--page); color:var(--gray); border:1px solid var(--line);}
-.badge.label{background:var(--navy); color:#fff;}
-.listtabs{display:flex; gap:8px; margin:2px 0 6px;}
-.listtab{flex:1; padding:8px; font-size:.92rem; font-weight:700; border:2px solid var(--navy); border-radius:10px; background:#fff; color:var(--navy); cursor:pointer;}
-.listtab.on{background:var(--navy); color:#fff;}
-.listtab .tabn{font-weight:600; opacity:.75; font-size:.88rem;}
-.subblock{margin-top:7px; background:#eef7ee; border:1px solid #bfe3bf; border-radius:9px; padding:7px 10px; font-size:.87rem;}
+
+#ovl{position:fixed; inset:0; background:rgba(10,14,24,.96); z-index:50; display:none; overflow:auto;}
+#ovl img{width:100%;}
+#ovl .x{position:fixed; top:10px; right:10px; background:var(--gold); border:none; border-radius:10px; padding:12px 18px; font-size:1rem; font-weight:700;}
 .emailwrap{margin-top:8px;}
 .emailwrap summary{cursor:pointer; font-weight:600; color:var(--navy); padding:6px 0; font-size:.95rem;}
 .emailbox{background:#fff; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font-size:.92rem;}
 .emailbox pre{white-space:pre-wrap; font:inherit; margin:8px 0 0;}
+.subblock{margin-top:7px; background:#eef7ee; border:1px solid #bfe3bf; border-radius:9px; padding:7px 10px; font-size:.87rem;}
 .subblock .amt{font-size:1.05rem;}
-.bigbanner{margin-top:12px; border-radius:12px; padding:14px 16px; font-size:1.3rem; font-weight:800; color:#fff; background:var(--navy); line-height:1.25;}
-.bigbanner .bbk{display:block; font-size:.78rem; font-weight:700; letter-spacing:.14em; opacity:.85; margin-bottom:2px;}
-.bigbanner.red{background:#b3261e;}
-.bigbanner.amber{background:#b54708;}
-.bigbanner.sub{background:#1f7a4d;}
-details.closedwrap summary{cursor:pointer; list-style:none;}
-.empty-note{color:var(--gray); font-size:.92rem; padding:2px 2px 12px;}
-.sched{display:flex; align-items:center; gap:12px; background:var(--card); border:1px solid var(--line); border-left:6px solid var(--navy); border-radius:14px; padding:14px 16px; margin:0 0 10px; min-height:68px;}
-.sched .sdate{font-family:"Barlow Semi Condensed",Arial,sans-serif; font-weight:700; color:var(--dnavy); font-size:1.12rem; line-height:1.1; flex:0 0 118px;}
-.sched .smain{flex:1; min-width:0;}
-.sched .saddr{font-size:1.12rem; font-weight:600; color:var(--ink); line-height:1.2;}
-.sched .sitem{font-size:.92rem; color:var(--gray); margin-top:2px;}
-.schip{flex:none; font-weight:700; font-size:.78rem; border-radius:6px; padding:5px 10px; letter-spacing:.4px;}
-.schip.done{background:var(--dnavy); color:#fff;}
-.schip.prog{background:var(--gold); color:#231a04;}
-.schip.scheduled{background:#fff; color:var(--navy); border:2px solid var(--navy);}
-/* ---------- clients ---------- */
-.client{background:none; border:none; border-bottom:1px solid var(--line); padding:9px 6px; margin:0;}
-.client h3{font-size:1rem; color:var(--dnavy); display:inline;}
-.client .vol{display:flex; flex-wrap:wrap; gap:6px; margin-top:7px;}
-/* ---------- detail ---------- */
-#backbtn{background:none; border:none; color:var(--navy); font-size:1.05rem; font-weight:600; padding:10px 4px; min-height:44px;}
-.tiles{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px 0;}
-@media(min-width:640px){.tiles{grid-template-columns:1fr 1fr 1fr;}}
-.tile{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; text-align:center;}
-.tile .n{font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:1.9rem; font-weight:700; color:var(--dnavy); line-height:1.1;}
-.tile .l{font-size:.85rem; color:var(--gray); text-transform:uppercase; letter-spacing:.6px; margin-top:2px;}
-.panel{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; margin:0 0 12px;}
-.panel h3{color:var(--dnavy); font-size:1.2rem; margin-bottom:8px;}
-table{width:100%; border-collapse:collapse; font-size:.98rem; table-layout:fixed;}
-td{padding:7px 4px; border-bottom:1px solid var(--line); overflow-wrap:break-word; vertical-align:top;}
-td:first-child{width:38%;}
-td:last-child{text-align:right; font-family:"IBM Plex Mono",ui-monospace,monospace; font-weight:600; color:var(--dnavy); overflow-wrap:anywhere;}
-#detailview{overflow-wrap:break-word;}
-tr:last-child td{border-bottom:none;}
-.note{font-size:.9rem; color:var(--gray); margin-top:8px;}
-ul.clean{margin:6px 0; padding-left:20px;}
-ul.clean li{margin:5px 0;}
-.sheetimg{width:100%; border:1px solid var(--line); border-radius:10px; margin:6px 0 4px; background:#fff;}
-.sheetlbl{font-weight:600; color:var(--dnavy); font-size:.95rem; margin-top:12px;}
-.exportbtn{background:var(--gold); color:#231a04; border:none; border-radius:12px; width:100%; padding:16px; font-size:1.12rem; font-weight:700; min-height:58px; margin:6px 0 14px;}
-footer{color:var(--gray); font-size:.8rem; text-align:center; padding:18px 10px 30px;}
-/* ---------- image overlay ---------- */
-#ovl{position:fixed; inset:0; background:rgba(10,14,24,.96); z-index:50; display:none; overflow:auto;}
-#ovl img{width:100%;}
-#ovl .x{position:fixed; top:10px; right:10px; background:var(--gold); border:none; border-radius:10px; padding:12px 18px; font-size:1rem; font-weight:700;}
-/* ---------- print (bid sheet) ---------- */
-#printarea{display:none;}
+
+#printarea{display:none}
 @media print{
-  body{background:#fff;}
-  header, main, footer, #ovl{display:none !important;}
-  #printarea{display:block !important; color:#000; font-size:12pt;}
-  #printarea .phead{border-bottom:3px solid var(--navy); padding-bottom:8px; margin-bottom:12px;}
-  #printarea .phead .co{font-family:"Barlow Semi Condensed",Arial,sans-serif; font-size:22pt; font-weight:700; color:var(--navy);}
-  #printarea .phead .lic{font-size:10pt; color:#333;}
-  #printarea h2{font-size:16pt; color:var(--navy); margin:14px 0 6px;}
-  #printarea table td:last-child{color:#000;}
-  #printarea .drawpage{page-break-before:always;}
-  #printarea .drawpage img{width:100%;}
-  @page{margin:14mm;}
+  body{background:#fff}
+  header,main,footer,#ovl,#lock,.clients,.poweredby,.titlebar{display:none !important}
+  #printarea{display:block !important;color:#000;font-size:12pt}
+  #printarea .phead{border-bottom:3px solid #264387;padding-bottom:8px;margin-bottom:12px}
+  #printarea .phead .co{font-family:'Barlow SC',Arial,sans-serif;font-size:22pt;font-weight:700;color:#264387}
+  #printarea .phead .lic{font-size:10pt;color:#333}
+  #printarea h2{font-size:16pt;color:#264387;margin:14px 0 6px}
+  #printarea table{border-collapse:collapse;width:100%}
+  #printarea table td{border-bottom:1px solid #ccc;padding:4px 8px;vertical-align:top}
+  #printarea table td:last-child{color:#000}
+  #printarea .drawpage{page-break-before:always}
+  #printarea .drawpage img{width:100%}
 }
+
 </style>
 </head>
 <body>
 <header>
-  <div class="row">
-    <div class="logochip"><img src="assets/sharma360-logo.png" alt="SHARMA360"></div>
-    <div>
-      <div class="brand">PENDING <span>BIDS</span></div>
-      <div class="sub">Sharma Electric &amp; HVAC · Takeoff bid sheets</div>
-    </div>
-    <div class="sp"></div>
-    <button class="hbtn" id="refreshbtn" title="Refresh">⟳ Refresh</button>
+  <img class="logo" src="assets/logo-color.svg" alt="Sharma Electric &amp; HVAC">
+  <div class="headright">
+    <div class="lockup"><img src="assets/sharma360-logo.png" alt="SHARMA360"><div class="row"><span class="app">BIDS</span><span class="bar">PENDING · BID SHEET</span></div></div>
+    <button class="hbtn" id="refreshbtn" title="Refresh">Refresh</button>
     <button class="hbtn" id="lockbtn" style="display:none">Lock</button>
   </div>
 </header>
-
-<main>
-  <!-- LOCK -->
-  <div id="lock">
-    <h1>Pending Bids</h1>
-    <p>Enter the Sharma app code to open the bid sheets.</p>
-    <input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="••••">
-    <button class="bigbtn" id="unlockbtn">Open</button>
-    <div id="lockerr"></div>
+<div id="lock">
+  <h1>Pending Bids</h1>
+  <p>Enter the Sharma app code to open the bid sheets.</p>
+  <input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="••••">
+  <button class="bigbtn" id="unlockbtn">Open</button>
+  <div id="lockerr"></div>
+</div>
+<div id="app" style="display:none">
+  <div class="titlebar">
+    <div><h1>Pending Bids</h1><div class="sub" id="appsub">Bid sheet · real jobs</div></div>
+    <div class="tz">Eastern Time</div>
   </div>
-
-  <!-- LIST -->
-  <div id="listview" style="display:none">
-    <!-- Pending and Submitted are two separate lists (Sanjay, 2026-11-29). -->
-    <div class="listtabs">
-      <button class="listtab on" id="tab-pending" data-tab="pending">Pending Bids <span class="tabn" id="tabn-pending"></span></button>
-      <button class="listtab" id="tab-submitted" data-tab="submitted">Submitted Bids <span class="tabn" id="tabn-submitted"></span></button>
-    </div>
-    <div id="panel-pending">
-      <div class="secttl">Due soon — open by due date</div>
-      <div id="sec-open"></div>
-      <div class="secttl" id="sec-waiting-ttl">Waiting on Sanjay</div>
-      <div id="sec-waiting"></div>
-    </div>
-    <div id="panel-submitted" style="display:none">
-      <div id="sec-submitted"></div>
-      <details class="closedwrap" id="sec-closed-wrap" style="display:none">
-        <summary class="secttl">Won / Lost / Passed ▾</summary>
-        <div id="sec-closed"></div>
-      </details>
-    </div>
-    <div class="secttl">Clients &amp; volume of work</div>
+  <main>
+    <section class="card listcard">
+      <div class="tools">
+        <input class="search" id="q" type="search" placeholder="Search jobs, builders...">
+        <div class="chips">
+          <button class="chip on" data-f="all">All</button>
+          <button class="chip" data-f="needs">Needs you</button>
+          <button class="chip" data-f="week">Due this week</button>
+        </div>
+      </div>
+      <div id="list"></div>
+      <div class="listfoot" id="listfoot"></div>
+    </section>
+    <section class="card sheet" id="sheet"></section>
+  </main>
+  <section class="card clients">
+    <div class="secttl" style="margin-top:0">CLIENTS &amp; VOLUME OF WORK</div>
     <div id="clientlist"></div>
-    <div class="poweredby">Powered by <span class="pbpill"><img src="assets/sharma360-logo.png" alt="SHARMA360"></span></div>
-  </div>
-
-  <!-- DETAIL -->
-  <div id="detailview" style="display:none">
-    <button id="backbtn">‹ All pending bids</button>
-    <div id="detailbody"></div>
-  </div>
-</main>
-
-<footer>Sharma Electric &amp; HVAC · Lic. EC13013924 · CAC1823596</footer>
-
-<div id="ovl"><button class="x" id="ovlx">Close ✕</button><img id="ovlimg" alt="Drawing sheet"></div>
+  </section>
+  <div class="poweredby">Powered by <span class="pbpill"><img src="assets/sharma360-logo.png" alt="SHARMA360"></span></div>
+  <footer>Sharma Electric &amp; HVAC · Lic. EC13013924 · CAC1823596</footer>
+</div>
+<div id="ovl" style="display:none"><button class="x" id="ovlx">Close ✕</button><img id="ovlimg" alt="Drawing sheet"></div>
 <div id="printarea"></div>
 
 <script>
-"use strict";
+const $ = id => document.getElementById(id);
 let DATA = null, CURRENT = null;
-/* Pending and Submitted are separate lists (Sanjay, 2026-11-29). */
-let LIST_TAB = "pending";
+const packCache = {};
 function escH(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
 function subEmailHTML(j){
   const e = j.submitted && j.submitted.email;
@@ -237,16 +228,6 @@ function subEmailHTML(j){
     (e.subject ? `<div><b>Subject:</b> ${escH(e.subject)}</div>` : "") +
     `<pre>${escH(e.body || "")}</pre></div></details>`;
 }
-
-function setListTab(t){
-  LIST_TAB = t;
-  $("panel-pending").style.display = t === "pending" ? "" : "none";
-  $("panel-submitted").style.display = t === "submitted" ? "" : "none";
-  $("tab-pending").classList.toggle("on", t === "pending");
-  $("tab-submitted").classList.toggle("on", t === "submitted");
-}
-const $ = id => document.getElementById(id);
-
 async function deriveKey(code, saltB64, iterations){
   const enc = new TextEncoder();
   const base = await crypto.subtle.importKey("raw", enc.encode(code), "PBKDF2", false, ["deriveKey"]);
@@ -263,21 +244,6 @@ async function unlock(code){
   const pt = await crypto.subtle.decrypt({name:"AES-GCM", iv}, key, ct);
   return JSON.parse(new TextDecoder().decode(pt));
 }
-$("unlockbtn").addEventListener("click", async () => {
-  const code = $("pin").value.trim();
-  $("lockerr").textContent = "";
-  try{
-    DATA = await unlock(code);
-    sessionStorage.setItem("pb_code", code);
-    showList();
-  }catch(e){
-    $("lockerr").textContent = "That code didn't open it — try again.";
-  }
-});
-$("pin").addEventListener("keydown", e => { if(e.key === "Enter") $("unlockbtn").click(); });
-$("refreshbtn").addEventListener("click", () => location.reload());
-$("lockbtn").addEventListener("click", () => { sessionStorage.removeItem("pb_code"); location.reload(); });
-
 function fmt(n){ return typeof n === "number" ? n.toLocaleString("en-US") : n; }
 function dueClass(j){
   if(!j.due_et) return "";
@@ -300,97 +266,6 @@ function fmtDueShort(j){
   }
   return j.due_label || "";
 }
-/* Compact list rows, not cards (Sanjay, 2026-11-29): line 1 = project +
-   DUE/amount on the right; line 2 = inline meta. No chips, no Drawings
-   button — drawings live on the job page. */
-function cardFor(j, i){
-  const dc = dueClass(j);
-  const b = document.createElement("button");
-  b.className = "row" + (dc ? " " + dc : "");
-  const sf = parseInt(String(j.sf_living).replace(/[^0-9]/g, ""), 10);
-  const oc = parseInt(String(j.outlets), 10);
-  const bits = [j.client];
-  if(sf) bits.push(sf.toLocaleString("en-US") + " SF");
-  if(j.lights) bits.push(fmt(j.lights) + " lights");
-  if(oc) bits.push(oc + " outlets");
-  let stat = "";
-  if(j.submitted) stat = "Submitted " + (j.submitted.date || "") + (j.submitted.time ? " · " + j.submitted.time : "") + (j.submitted.how ? " · " + String(j.submitted.how).split(" — ")[0] : "");
-  else if(j.waiting_on) stat = "Waiting: " + j.waiting_on;
-  else stat = j.status || "";
-  if(stat) bits.push(stat);
-  let right = "";
-  if(j.submitted && j.submitted.amount) right = `<span class="ramt">${j.submitted.amount}</span>`;
-  else if(j.due_label) right = `<span class="rdue ${dc}">DUE ${fmtDueShort(j)}</span>`;
-  else if(j.label) right = `<span class="rlab">${j.label}</span>`;
-  /* Left anchor: the client's logo, else its initials in a navy square. */
-  let thumb;
-  if(j.client_logo) thumb = `<img class="rthumb" src="${j.client_logo}" alt="">`;
-  else {
-    const gen = ["inc", "llc", "lp", "llp", "corp", "corporation", "co", "company"];
-    const words = String(j.client || "").split(/\s+/).map(w => w.replace(/[^A-Za-z]/g, "")).filter(w => w && !gen.includes(w.toLowerCase()));
-    const ini = words.length > 1 ? (words[0][0] + words[1][0]) : (words[0] || "?").slice(0, 2);
-    thumb = `<span class="rthumb ini">${ini.toUpperCase()}</span>`;
-  }
-  b.innerHTML = `${thumb}<div class="rmain"><div class="r1"><span class="rp">${j.project}</span>${right}</div>
-    <div class="r2">${bits.join(" · ")}</div></div>`;
-  b.addEventListener("click", () => showJob(i));
-  return b;
-}
-function showList(){
-  $("lock").style.display = "none";
-  $("detailview").style.display = "none";
-  $("listview").style.display = "block";
-  $("lockbtn").style.display = "block";
-  const closedSt = ["Won", "Lost", "Passed", "Declined"];
-  const groups = { open: [], waiting: [], submitted: [], closed: [] };
-  DATA.jobs.forEach((j, i) => {
-    const item = { j, i };
-    if(closedSt.includes(j.status)) groups.closed.push(item);
-    else if(j.submitted || j.status === "Submitted") groups.submitted.push(item);
-    else if((j.waiting_on || "").startsWith("Sanjay")) groups.waiting.push(item);
-    else groups.open.push(item);
-  });
-  const byDue = (a, b) => (a.j.due_et || "9999").localeCompare(b.j.due_et || "9999");
-  groups.open.sort(byDue); groups.waiting.sort(byDue);
-  const fill = (id, items, emptyMsg) => {
-    const el = $(id); el.innerHTML = "";
-    if(!items.length && emptyMsg) el.innerHTML = `<div class="empty-note">${emptyMsg}</div>`;
-    items.forEach(({ j, i }) => el.appendChild(cardFor(j, i)));
-  };
-  fill("sec-open", groups.open, "Nothing open right now.");
-  fill("sec-waiting", groups.waiting, "");
-  $("sec-waiting-ttl").style.display = groups.waiting.length ? "" : "none";
-  fill("sec-submitted", groups.submitted, "No bids submitted yet.");
-  fill("sec-closed", groups.closed, "");
-  $("sec-closed-wrap").style.display = groups.closed.length ? "" : "none";
-  // Two separate lists: tab counts + active panel.
-  $("tabn-pending").textContent = "(" + (groups.open.length + groups.waiting.length) + ")";
-  $("tabn-submitted").textContent = "(" + groups.submitted.length + ")";
-  if(!$("tab-pending").dataset.wired){
-    $("tab-pending").dataset.wired = "1";
-    $("tab-submitted").dataset.wired = "1";
-    $("tab-pending").addEventListener("click", () => setListTab("pending"));
-    $("tab-submitted").addEventListener("click", () => setListTab("submitted"));
-  }
-  setListTab(LIST_TAB);
-  // Clients & volume (open + waiting + submitted; closed bids drop out)
-  const byClient = {};
-  DATA.jobs.filter(j => !["Won", "Lost", "Passed", "Declined"].includes(j.status)).forEach(j => {
-    const c = byClient[j.client] = byClient[j.client] || {jobs:0, sf:0, lights:0, outlets:0, contact:j.contact, names:[], logo:j.client_logo || ""};
-    c.jobs++; c.sf += parseInt(String(j.sf_living).replace(/[^0-9]/g,""), 10) || 0;
-    c.lights += j.lights || 0; c.outlets += parseInt(String(j.outlets), 10) || 0; c.names.push(j.project);
-  });
-  const cl = $("clientlist"); cl.innerHTML = "";
-  Object.keys(byClient).forEach(name => {
-    const c = byClient[name];
-    const d = document.createElement("div");
-    d.className = "client";
-    d.innerHTML = `${c.logo?`<img class="clientlogo" src="${c.logo}" alt="${name} logo" style="height:30px; vertical-align:middle; margin-right:8px">`:""}<h3>${name}</h3><span style="color:var(--gray);font-size:.82rem"> · ${c.contact}</span>
-      <div class="r2" style="white-space:normal">${c.jobs} bid${c.jobs>1?"s":""} · ${c.sf.toLocaleString("en-US")} SF · ${c.lights.toLocaleString("en-US")} lights · ${c.outlets.toLocaleString("en-US")} outlets</div>
-      <div class="note" style="margin-top:3px">${c.names.join(" · ")}</div>`;
-    cl.appendChild(d);
-  });
-}
 function rowsHTML(pairs){
   return "<table>" + pairs.map(p => `<tr><td>${p[0]}</td><td>${p[1]}</td></tr>`).join("") + "</table>";
 }
@@ -400,8 +275,6 @@ function fmtDateShort(iso){
   const MN = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   return MN[parseInt(m[2], 10) - 1] + " " + parseInt(m[3], 10) + ", " + m[1];
 }
-/* Bid status as short labeled lines (Sanjay, 2026-11-29) — replaces the
-   old run-on Stage paragraph on the job page. */
 function statusLinesHTML(j){
   const rows = [];
   if(j.takeoff_date) rows.push(["Takeoff date", fmtDateShort(j.takeoff_date)]);
@@ -421,7 +294,6 @@ function openPdfDataUri(uri){
   const url = URL.createObjectURL(new Blob([arr], { type: "application/pdf" }));
   window.open(url, "_blank");
 }
-const packCache = {};
 async function loadDrawingsPack(path){
   if(packCache[path]) return packCache[path];
   const code = sessionStorage.getItem("pb_code");
@@ -436,96 +308,6 @@ async function loadDrawingsPack(path){
   packCache[path] = pack;
   return pack;
 }
-function showJob(i){
-  const j = DATA.jobs[i]; CURRENT = j;
-  $("listview").style.display = "none";
-  $("detailview").style.display = "block";
-  window.scrollTo(0,0);
-  const spec = j.specialty.map(s => [s[0], s[1]]);
-  $("detailbody").innerHTML = `
-    <h2 style="font-size:1.8rem;color:var(--dnavy)">${j.project}<span class="badge">${j.status.toUpperCase()}</span></h2>
-    <div style="color:var(--gray)">${j.address}</div>
-    ${j.client_logo?`<div class="joblogo"><img class="clientlogo" src="${j.client_logo}" alt="${j.client} logo"><div><b>${j.client}</b><br><span style="color:var(--gray);font-size:.9rem">Builder / client</span></div></div>`:""}
-    <div style="margin-top:4px"><b>Client:</b> ${j.client}<br><b>Contact:</b> ${j.contact}<br><b>Permit:</b> ${j.permit}</div>
-    ${j.submitted ? `<div class="bigbanner sub"><span class="bbk">SUBMITTED</span>${j.submitted.amount ? `<b>${j.submitted.amount}</b> · ` : ""}${j.submitted.date || ""}${j.submitted.time ? ` · ${j.submitted.time}` : ""}${j.submitted.how ? ` · ${j.submitted.how}` : ""}</div>` : (j.due_label ? `<div class="bigbanner ${dueClass(j)}"><span class="bbk">DUE</span>${j.due_label}</div>` : "")}
-    <div class="tiles">
-      <div class="tile"><div class="n">${j.sf_living}</div><div class="l">Living SF</div></div>
-      <div class="tile"><div class="n">${j.sf_roof}</div><div class="l">Under Roof SF</div></div>
-      <div class="tile"><div class="n">${j.stories}</div><div class="l">Stories</div></div>
-      <div class="tile"><div class="n">${j.service}</div><div class="l">Service Size</div></div>
-      <div class="tile"><div class="n">${fmt(j.lights)}</div><div class="l">Lights</div></div>
-      <div class="tile"><div class="n">${fmt(j.outlets)}</div><div class="l">Outlets</div></div>
-      <div class="tile"><div class="n">${j.switches}</div><div class="l">Switches</div></div>
-      <div class="tile"><div class="n">${j.dimmers}</div><div class="l">Dimmers</div></div>
-      <div class="tile"><div class="n">${j.appliances}</div><div class="l">Appliances</div></div>
-    </div>
-    <button class="exportbtn" id="exportbtn">⬇ Export PDF bid sheet</button>
-    <div class="panel" style="border-left:6px solid var(--gold)"><h3>Bid status</h3>
-      ${statusLinesHTML(j)}
-      ${j.submitted ? `<div class="subblock"><b>Submitted</b> ${j.submitted.date || ""}${j.submitted.time ? ` · ${j.submitted.time}` : ""}${j.submitted.how ? ` · ${j.submitted.how}` : ""}${j.submitted.amount ? ` · <b class="amt">${j.submitted.amount}</b>` : ""}${j.submitted.proof ? `<br>Proof: ${j.submitted.proof}` : ""}${subEmailHTML(j)}</div>` : ""}</div>
-    <div class="panel"><h3>Special notes — for bidding</h3>
-      <ul class="clean">${(j.special_notes||[]).map(n => `<li>${n}</li>`).join("")}</ul></div>
-    <div class="panel"><h3>Lights — breakdown</h3>${rowsHTML(j.lights_breakdown)}</div>
-    <div class="panel"><h3>Outlets — breakdown</h3>${rowsHTML(j.outlets_breakdown)}${j.outlets_note?`<div class="note">${j.outlets_note}</div>`:""}</div>
-    <div class="panel"><h3>Appliances (${j.appliances})</h3>${rowsHTML(j.appliances_list)}</div>
-    <div class="panel"><h3>Specialty items</h3>${rowsHTML(spec)}
-      <div class="note"><b>Circuits:</b> ${j.circuits}<br><b>Labor:</b> ${j.labor}</div></div>
-    <div class="panel"><h3>Good to know</h3>
-      <div class="note" style="margin-top:0"><b>Square footage:</b> ${j.sf_note}</div>
-      <div class="note"><b>Service:</b> ${j.service_note}</div>
-      <div class="note"><b>Switches:</b> ${j.switches_note} <b>Dimmers:</b> ${j.dimmers_note}</div>
-      <ul class="clean">${j.notes.map(n => `<li>${n}</li>`).join("")}</ul></div>
-    <div class="panel"><h3>Open questions (${j.open_questions.length})</h3>
-      <ul class="clean">${j.open_questions.map(q => `<li>${q}</li>`).join("")}</ul></div>
-    <div class="panel" id="drawingspanel"><h3>Drawings</h3><div id="sheetbox"></div></div>`;
-  const sb = $("sheetbox");
-  if(!(j.sheets || []).length && !(j.drawings_pdfs || []).length){
-    sb.innerHTML = `<div class="note" style="margin-top:0">${j.drawings_note || "No drawings on file."}</div>`;
-  }
-  (j.sheets || []).forEach(s => {
-    const lbl = document.createElement("div"); lbl.className = "sheetlbl"; lbl.textContent = s.label;
-    sb.appendChild(lbl);
-    if(s.pdf){
-      const btn = document.createElement("button");
-      btn.className = "drawbtn"; btn.style.marginTop = "2px";
-      btn.textContent = "📄 Open PDF — " + s.label;
-      btn.addEventListener("click", () => openPdfDataUri(s.pdf));
-      sb.appendChild(btn);
-    } else if(s.img){
-      const img = document.createElement("img"); img.className = "sheetimg"; img.src = s.img; img.alt = s.label;
-      img.addEventListener("click", () => { $("ovlimg").src = s.img; $("ovl").style.display = "block"; });
-      sb.appendChild(img);
-    }
-  });
-  if((j.drawings_pdfs || []).length){
-    const lbl = document.createElement("div"); lbl.className = "sheetlbl";
-    lbl.textContent = "Full plan sets — PDF (tap to open)";
-    sb.appendChild(lbl);
-    j.drawings_pdfs.forEach(p => {
-      const btn = document.createElement("button");
-      btn.className = "drawbtn"; btn.style.marginTop = "2px"; btn.style.display = "block";
-      btn.textContent = `📄 ${p.name} (${p.size_mb} MB)`;
-      btn.addEventListener("click", async () => {
-        if(btn.dataset.busy) return;
-        btn.dataset.busy = "1";
-        const orig = btn.textContent;
-        btn.textContent = `⏳ Loading (${p.size_mb} MB)…`;
-        try{
-          const pack = await loadDrawingsPack(p.pack);
-          const f = pack.files.find(x => x.file === p.file) || pack.files[0];
-          openPdfDataUri(f.pdf);
-          btn.textContent = orig;
-        }catch(e){ btn.textContent = "⚠ Couldn't load — tap to retry"; }
-        delete btn.dataset.busy;
-      });
-      sb.appendChild(btn);
-    });
-  }
-  $("exportbtn").addEventListener("click", () => exportPDF(j));
-}
-$("backbtn").addEventListener("click", showList);
-$("ovlx").addEventListener("click", () => { $("ovl").style.display = "none"; });
-
 function exportPDF(j){
   const pa = $("printarea");
   pa.innerHTML = `
@@ -556,14 +338,258 @@ function exportPDF(j){
     <div style="margin-top:16px;font-size:10pt;color:#333">First-pass takeoff — counts from the approved plan set listed above. No prices on this sheet.</div>`;
   window.print();
 }
-// auto-open if code already entered this session
+
+let FILTER = 'all', SELECTED = null;
+const savedPrices = JSON.parse(localStorage.getItem('pbF:prices') || '{}');
+const money = n => (n === null || n === undefined || n === '' || isNaN(n)) ? '—' : '$' + Math.round(n).toLocaleString('en-US');
+const pnum = v => { const n = parseFloat(String(v).replace(/[^0-9.]/g, '')); return isNaN(n) ? null : n; };
+function needsYou(j){ return /sanjay/i.test(j.waiting_on || '') || (j.status === 'Pending' && /sanjay/i.test(j.stage || '')); }
+function weekRange(){ const n = new Date(); const day = (n.getDay() + 6) % 7; const mon = new Date(n.getFullYear(), n.getMonth(), n.getDate() - day); const sun = new Date(mon); sun.setDate(mon.getDate() + 6); const f = d => d.toISOString().slice(0, 10); return [f(mon), f(sun)]; }
+function grp(j){ if (j.status === 'Pending') return 'pending'; if (j.status === 'Submitted') return 'submitted'; return 'closed'; }
+function subTime(j){ const t = Date.parse((j.submitted && j.submitted.date) || j.last_synced || ''); return isNaN(t) ? 0 : t; }
+function sortedJobs(){
+  const js = DATA.jobs.slice();
+  const rank = { pending: 0, submitted: 1, closed: 2 };
+  js.sort((a, b) => {
+    const ra = rank[grp(a)], rb = rank[grp(b)];
+    if (ra !== rb) return ra - rb;
+    if (ra === 0){ const da = a.due_et || '9999', db = b.due_et || '9999'; return da < db ? -1 : da > db ? 1 : (a.project < b.project ? -1 : 1); }
+    return subTime(b) - subTime(a);
+  });
+  return js;
+}
+function visible(j){
+  if (FILTER === 'needs' && !needsYou(j)) return false;
+  if (FILTER === 'week'){ const [a, b] = weekRange(); const d = (j.due_et || '').slice(0, 10); if (!d || d < a || d > b) return false; }
+  const q = $("q").value.trim().toLowerCase();
+  if (q && !(j.project + ' ' + j.client + ' ' + (j.contact || '')).toLowerCase().includes(q)) return false;
+  return true;
+}
+function entryHTML(j){
+  const g = grp(j);
+  let dt = '', am = '';
+  if (g === 'pending'){ dt = j.due_et ? fmtDueShort(j) : (j.due_label || 'No due date'); }
+  else { dt = (j.status === 'Submitted' ? 'Submitted ' : j.status + ' ') + ((j.submitted && j.submitted.date) || ''); am = (j.submitted && j.submitted.amount) || ''; }
+  if (g === 'pending' && j.price) am = money(savedPrices[j.id] && savedPrices[j.id].total != null ? savedPrices[j.id].total : j.price.total);
+  const sub = [j.client, j.trade, (typeof j.sf_living === 'number' ? fmt(j.sf_living) + ' SF' : '')].filter(Boolean).join(' · ');
+  return `<div class="entry ${SELECTED && j.id === SELECTED.id ? 'sel' : ''}" data-id="${j.id}">
+    <div class="nm">${escH(j.project)}</div><div class="sb">${escH(sub)}</div>
+    <div class="du"><span class="dt ${g === 'pending' ? dueClass(j) : ''}">${escH(dt)}</span><span class="am">${escH(am)}</span></div></div>`;
+}
+function renderList(){
+  const js = sortedJobs().filter(visible);
+  const filtering = FILTER !== 'all' || $("q").value.trim();
+  const parts = [];
+  const groups = [['pending', 'PENDING'], ['submitted', 'SUBMITTED'], ['closed', 'WON / LOST / PASSED']];
+  groups.forEach(([g, label]) => {
+    const rows = js.filter(j => grp(j) === g);
+    if (!rows.length) return;
+    if (g === 'closed' && !filtering){
+      parts.push(`<details class="closedwrap"><summary class="grp">${label} — ${rows.length} ▾</summary>${rows.map(entryHTML).join('')}</details>`);
+    } else {
+      parts.push(`<div class="grp">${label} — ${rows.length}</div>` + rows.map(entryHTML).join(''));
+    }
+  });
+  $("list").innerHTML = parts.join('') || '<div class="grp">No bids match.</div>';
+  $("listfoot").textContent = js.length + ' bids in the list';
+  document.querySelectorAll('.entry').forEach(e => e.onclick = () => { SELECTED = DATA.jobs.find(x => x.id === e.dataset.id); renderList(); renderSheet(); if (window.innerWidth <= 1000) $("sheet").scrollIntoView({ behavior: 'smooth' }); });
+}
+function composeScope(j, trade){
+  const texts = [j.service_note].concat(j.special_notes || []).concat(j.notes || []).filter(Boolean);
+  const joined = texts.join(' ').replace(/\s+/g, ' ').trim();
+  if ((trade === 'elec' && j.trade === 'HVAC') || (trade === 'hvac' && j.trade === 'Electrical')) return 'Not in our scope.';
+  if (!joined) return '—';
+  return joined.length > 420 ? joined.slice(0, 420).trim() + '…' : joined;
+}
+function sheetFields(j){
+  const f = (l, v) => `<div class="frow"><span class="fl">${l}</span><span class="fv">${v}</span></div>`;
+  const sfTxt = (typeof j.sf_living === 'number' ? fmt(j.sf_living) + ' SF' : (j.sf_note || '—')) + (j.sf_roof ? ` · ${fmt(j.sf_roof)} under roof` : '');
+  const typeTxt = j.f_type || [(j.stories ? j.stories + '-story' : ''), j.trade].filter(Boolean).join(' · ') || '—';
+  const dueTxt = j.due_label || (j.submitted ? 'Submitted ' + j.submitted.date : '—');
+  return `<div>${f('Builder', (j.client_logo ? `<img class="clientlogo" src="${j.client_logo}" alt="">` : '') + escH(j.client || '—'))}${f('Contact', escH(j.contact || '—'))}${f('Trade', escH(j.trade || '—'))}${f('Due', escH(dueTxt))}</div>
+  <div>${f('Type', escH(typeTxt))}${f('Square feet', escH(sfTxt))}${f('Amperage / service', escH(j.service || '—'))}${f('Status', escH(j.stage || j.status || '—'))}</div>`;
+}
+function tilesHTML(j){
+  const t = [];
+  if (typeof j.sf_living === 'number') t.push([fmt(j.sf_living), 'LIVING SF']);
+  if (typeof j.lights === 'number') t.push([fmt(j.lights), 'LIGHTS']);
+  if (typeof j.outlets === 'number') t.push([fmt(j.outlets), 'OUTLETS']);
+  if (typeof j.switches === 'number') t.push([fmt(j.switches), 'SWITCHES']);
+  if (typeof j.dimmers === 'number') t.push([fmt(j.dimmers), 'DIMMERS']);
+  if (j.circuits && String(j.circuits).length <= 14) t.push([j.circuits, 'CIRCUITS']);
+  if (t.length < 2) return '';
+  return `<div class="secttl">TAKEOFF COUNTS</div><div class="tiles">${t.slice(0, 4).map(c => `<div class="tile"><div class="n">${escH(String(c[0]))}</div><div class="l">${c[1]}</div></div>`).join('')}</div>`;
+}
+function breakdownLines(j){
+  let out = '';
+  const line = (label, txt) => `<div class="cnote"><b>${label}</b>&nbsp; ${escH(txt)}</div>`;
+  if ((j.lights_breakdown || []).length) out += line('LIGHTING', j.lights_breakdown.map(x => Array.isArray(x) ? x.join(' — ') : x).join(' · '));
+  if ((j.outlets_breakdown || []).length) out += line('OUTLETS', j.outlets_breakdown.map(x => Array.isArray(x) ? x.join(' — ') : x).join(' · '));
+  if ((j.appliances_list || []).length) out += line('APPLIANCES', j.appliances_list.join(' · '));
+  if ((j.specialty || []).length) out += line('SPECIALTY', j.specialty.map(x => Array.isArray(x) ? x.join(' — ') : x).join(' · '));
+  if (j.f_counts_note) out += line('COUNTS NOTE', j.f_counts_note);
+  return out;
+}
+function plansHTML(j){
+  let out = '';
+  const txt = j.f_plans || j.drawings_note || '';
+  if (txt) out += `<div class="cnote"><b>PLANS / DOCS</b>&nbsp; ${escH(txt)}</div>`;
+  if ((j.sheets || []).length){
+    out += `<div class="thumbs">${j.sheets.filter(s => s.img).map(s => `<figure data-img="${''}"><img src="${s.img}" alt="${escH(s.label || 'Sheet')}"><figcaption>${escH(s.label || '')}</figcaption></figure>`).join('')}</div>`;
+  }
+  (j.drawings_pdfs || []).forEach((p, idx) => { out += `<button class="pdfbtn" data-pack="${escH(p.pack)}" data-file="${escH(p.file)}" data-size="${p.size_mb || ''}">${escH(p.name)} — PDF${p.size_mb ? ' (' + p.size_mb + ' MB)' : ''}</button>`; });
+  return out;
+}
+function timelineHTML(j){
+  let items = [];
+  if ((j.f_timeline || []).length) items = j.f_timeline.slice();
+  else {
+    if (j.submitted) items.push([j.submitted.date + (j.submitted.time ? ', ' + j.submitted.time : ''), 'Submitted via ' + (j.submitted.how || '—') + (j.submitted.amount ? ' — ' + j.submitted.amount : '') + '.']);
+    if (j.takeoff_date) items.push([j.takeoff_date, 'Takeoff date.' + (j.elec_check ? ' Electrical check: ' + j.elec_check + '.' : '') + (j.hvac_check ? ' HVAC check: ' + j.hvac_check + '.' : '')]);
+    if (j.waiting_on) items.push(['Waiting on', j.waiting_on]);
+    if (j.stage) items.push(['Status', j.stage]);
+    if (j.source) items.push(['Source', j.source]);
+    if (j.last_synced) items.push(['Last synced', j.last_synced]);
+  }
+  let out = items.map(t => `<div class="tlitem"><span class="sq"></span><div><div class="when">${escH(t[0])}</div><div class="what">${escH(t[1])}</div></div></div>`).join('');
+  if (j.submitted) out += subEmailHTML(j);
+  if (!(j.f_timeline || []).length && (j.notes || []).length) out += j.notes.map(n => `<div class="tlitem"><span class="sq"></span><div><div class="when">NOTE</div><div class="what">${escH(n)}</div></div></div>`).join('');
+  if ((j.open_questions || []).length) out += `<div class="cnote"><b>OPEN QUESTIONS</b>&nbsp; ${j.open_questions.map(escH).join(' · ')}</div>`;
+  return out;
+}
+function priceSpec(j){
+  const ov = savedPrices[j.id] || {};
+  const base = j.price || null;
+  const sec = (key, bsec) => {
+    if (bsec === null && !base && j.trade === (key === 'elec' ? 'HVAC' : 'Electrical')) return null;
+    const o = ov[key] || {};
+    const get = (f, dflt) => o[f] !== undefined && o[f] !== '' ? o[f] : dflt;
+    const rows = [['material', 'Material'], ['labor', 'Labor'], ['other', 'Other']].map(([f, dlabel]) => {
+      const b = bsec ? bsec[f] : null;
+      return { f, label: b ? b[0] : dlabel, val: get(f, b ? b[1] : null) };
+    });
+    return { mult: bsec ? bsec.mult : 'COST', rows, verified: get('verified', bsec ? bsec.verified : null), sell: get('sell', bsec ? bsec.sell : null) };
+  };
+  return { elec: sec('elec', base ? base.elec : null), hvac: sec('hvac', base ? base.hvac : null),
+           total: ov.total != null ? ov.total : (base ? base.total : null), savedAt: ov.savedAt || '' };
+}
+function priceBlock(j){
+  if (j.submitted && !j.price){
+    return `<div class="secttl" style="margin-top:0">PRICE — SUBMITTED</div>
+    <div class="gtotal"><span class="gl">SUBMITTED AMOUNT</span><span class="gv">${escH(j.submitted.amount || '—')}</span><span class="tag grn">SUBMITTED</span></div>
+    <div class="note">Submitted ${escH(j.submitted.date || '')}${j.submitted.time ? ', ' + escH(j.submitted.time) : ''} via ${escH(j.submitted.how || '—')}. Cost lines were not carried on this record.</div>`;
+  }
+  const spec = priceSpec(j);
+  const secHTML = (key, label, s) => {
+    if (!s) return '';
+    return `<div class="psect">${label} — ${escH(s.mult)}</div>
+    ${s.rows.map(r => `<div class="prow"><span class="pl">${escH(r.label)}</span><input data-sec="${key}" data-f="${r.f}" type="text" inputmode="numeric" value="${r.val === null || r.val === undefined ? '' : r.val}" placeholder="—"></div>`).join('')}
+    <div class="prow total"><span class="pl">Verified cost</span><span class="pv" id="ver-${key}">${money(s.verified)}</span></div>
+    <div class="prow"><span class="pl">${key === 'elec' ? 'Elec' : 'HVAC'} sell $</span><input data-sec="${key}" data-f="sell" type="text" inputmode="numeric" value="${s.sell === null || s.sell === undefined ? '' : s.sell}" placeholder="—"></div>`;
+  };
+  const note = j.price ? j.price.note : 'No verified cost on file for this job yet — the panel activates when the takeoff cost lands.';
+  return `<div class="secttl" style="margin-top:0">PRICE ENTRY</div><div class="note">${escH(note)}</div>
+  ${secHTML('elec', 'ELECTRICAL', spec.elec)}${secHTML('hvac', 'HVAC', spec.hvac)}
+  <div class="gtotal"><span class="gl">GRAND TOTAL</span><span class="gv" id="gtotal">${money(spec.total)}</span>${j.price ? '<span class="tag line">DRAFT</span>' : ''}</div>
+  <div style="display:flex;justify-content:flex-end;margin-top:12px"><button class="savebtn" id="save">SAVE</button></div>
+  <div class="savednote" id="savednote">${spec.savedAt ? 'Saved on this device ' + escH(spec.savedAt) + ' — Jarvis makes it permanent in the app data.' : ''}</div>`;
+}
+function renderSheet(){
+  const j = SELECTED; if (!j) { $("sheet").innerHTML = ''; return; }
+  const g = grp(j);
+  const tags = [];
+  if (g === 'pending') tags.push([needsYou(j) ? 'NEEDS YOU' : 'PENDING', 'hot']);
+  else if (g === 'submitted') tags.push(['SUBMITTED', 'hot']); else tags.push([j.status.toUpperCase(), 'hot']);
+  if (g === 'pending') tags.push([j.due_et ? 'DUE ' + fmtDateShort(j.due_et).toUpperCase() : 'NO DUE DATE', '']);
+  else if (j.submitted && j.submitted.date) tags.push(['SUBMITTED ' + j.submitted.date.toUpperCase(), '']);
+  if (j.label) tags.push([j.label.toUpperCase(), 'line']);
+  if (j.price && !j.submitted) tags.push(['DRAFT — NOT SENT', 'line']);
+  $("sheet").innerHTML = `
+  <div class="sheetmain">
+    <div class="tags">${tags.map(t => `<span class="tag ${t[1]}">${escH(t[0])}</span>`).join('')}<button class="expbtn" id="expbtn">Export PDF</button></div>
+    <h2>${escH(j.project)}</h2><div class="addr">${escH(j.address || '')}</div>
+    <div class="fields">${sheetFields(j)}</div>
+    <div class="scope"><h4>Electrical scope:</h4> <p>${escH(j.f_elec_scope || composeScope(j, 'elec'))}</p></div>
+    <div class="scope"><h4>HVAC Scope:</h4> <p>${escH(j.f_hvac_scope || composeScope(j, 'hvac'))}</p></div>
+    ${tilesHTML(j)}${breakdownLines(j)}${plansHTML(j)}
+    <div class="secttl">NOTES / TIMELINE</div><div class="tl">${timelineHTML(j)}</div>
+  </div>
+  <aside class="price">${priceBlock(j)}</aside>`;
+  $("expbtn").onclick = () => exportPDF(Object.assign({}, j, { notes: j.notes || [], open_questions: j.open_questions || [], specialty: j.specialty || [], sheets: j.sheets || [] }));
+  document.querySelectorAll('.thumbs figure').forEach((fg, i) => { fg.onclick = () => { const s = (j.sheets || []).filter(x => x.img)[i]; if (s) { $("ovlimg").src = s.img; $("ovl").style.display = 'flex'; } }; });
+  document.querySelectorAll('.pdfbtn').forEach(btn => btn.addEventListener('click', async () => {
+    if (btn.dataset.busy) return; btn.dataset.busy = '1'; const orig = btn.textContent; btn.textContent = 'Loading…';
+    try { const pack = await loadDrawingsPack(btn.dataset.pack); const f = pack.files.find(x => x.file === btn.dataset.file) || pack.files[0]; openPdfDataUri(f.pdf); btn.textContent = orig; }
+    catch (e) { btn.textContent = "Couldn't load — tap to retry"; }
+    delete btn.dataset.busy;
+  }));
+  wirePrice(j);
+}
+function wirePrice(j){
+  const panel = document.querySelector('.price'); if (!panel) return;
+  const recalc = () => {
+    let total = 0, any = false;
+    ['elec', 'hvac'].forEach(k => {
+      const ins = panel.querySelectorAll(`input[data-sec="${k}"]`); if (!ins.length) return;
+      let sum = 0, all = true;
+      ins.forEach(i => { if (i.dataset.f !== 'sell') { const v = pnum(i.value); if (v === null) all = false; else sum += v; } });
+      const ver = panel.querySelector('#ver-' + k); if (ver && all) ver.textContent = money(sum);
+      const sell = panel.querySelector(`input[data-sec="${k}"][data-f="sell"]`); const sv = sell ? pnum(sell.value) : null;
+      if (sv !== null) { total += sv; any = true; }
+    });
+    const g = panel.querySelector('#gtotal'); if (g) g.textContent = any ? money(total) : '—';
+  };
+  panel.querySelectorAll('input').forEach(i => i.addEventListener('input', recalc));
+  const btn = panel.querySelector('#save');
+  if (btn) btn.onclick = () => {
+    const rec = { savedAt: new Date().toLocaleString('en-US', { timeZone: 'America/New_York' }) + ' ET' };
+    panel.querySelectorAll('input').forEach(i => { (rec[i.dataset.sec] = rec[i.dataset.sec] || {})[i.dataset.f] = i.value === '' ? '' : pnum(i.value); });
+    ['elec', 'hvac'].forEach(k => { const ver = panel.querySelector('#ver-' + k); if (ver && rec[k]) rec[k].verified = pnum(ver.textContent); });
+    const g = panel.querySelector('#gtotal'); rec.total = g ? pnum(g.textContent) : null;
+    savedPrices[j.id] = rec; localStorage.setItem('pbF:prices', JSON.stringify(savedPrices));
+    const n = panel.querySelector('#savednote'); if (n) n.textContent = 'Saved on this device ' + rec.savedAt + ' — Jarvis makes it permanent in the app data.';
+    btn.textContent = 'SAVED'; setTimeout(() => btn.textContent = 'SAVE', 1600); renderList();
+  };
+}
+function renderClients(){
+  const byClient = {};
+  DATA.jobs.filter(j => !['Won', 'Lost', 'Passed', 'Declined'].includes(j.status)).forEach(j => {
+    const c = byClient[j.client] = byClient[j.client] || { jobs: 0, sf: 0, lights: 0, outlets: 0, contact: j.contact, names: [], logo: j.client_logo || '' };
+    c.jobs++; c.sf += parseInt(String(j.sf_living).replace(/[^0-9]/g, ''), 10) || 0;
+    c.lights += j.lights || 0; c.outlets += parseInt(String(j.outlets), 10) || 0; c.names.push(j.project);
+  });
+  $("clientlist").innerHTML = Object.keys(byClient).sort().map(name => {
+    const c = byClient[name];
+    return `<div class="client"><h3>${escH(name)}</h3> <span style="color:var(--gray);font-size:13.5px">${escH(c.contact || '')}</span>
+    <div class="vol"><span class="mini"><b>${c.jobs}</b> jobs</span>${c.sf ? `<span class="mini"><b>${fmt(c.sf)}</b> SF</span>` : ''}${c.lights ? `<span class="mini"><b>${fmt(c.lights)}</b> lights</span>` : ''}${c.outlets ? `<span class="mini"><b>${fmt(c.outlets)}</b> outlets</span>` : ''}</div>
+    <div class="names">${c.names.map(escH).join(' · ')}</div></div>`;
+  }).join('');
+}
+function renderApp(){
+  $("lock").style.display = 'none'; $("app").style.display = 'block'; $("lockbtn").style.display = '';
+  const d = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric', timeZone: 'America/New_York' });
+  $("appsub").textContent = 'Bid sheet · real jobs as of ' + d + ' (ET)';
+  if (!SELECTED) SELECTED = DATA.jobs.find(j => j.id === 'ayr-wellness-belleview') || sortedJobs()[0];
+  renderList(); renderSheet(); renderClients();
+}
+document.querySelectorAll('.chip').forEach(c => c.onclick = () => { document.querySelectorAll('.chip').forEach(x => x.classList.remove('on')); c.classList.add('on'); FILTER = c.dataset.f; renderList(); });
+
+
+$("unlockbtn").addEventListener("click", async () => {
+  const code = $("pin").value.trim(); $("lockerr").textContent = "";
+  try { DATA = await unlock(code); sessionStorage.setItem("pb_code", code); renderApp(); }
+  catch (e) { $("lockerr").textContent = "That code didn't open it — try again."; }
+});
+$("pin").addEventListener("keydown", e => { if (e.key === "Enter") $("unlockbtn").click(); });
+$("refreshbtn").addEventListener("click", () => location.reload());
+$("lockbtn").addEventListener("click", () => { sessionStorage.removeItem("pb_code"); location.reload(); });
+$("ovlx").addEventListener("click", () => { $("ovl").style.display = "none"; });
+$("q").addEventListener("input", renderList);
 (async () => {
   const saved = sessionStorage.getItem("pb_code");
-  if(saved){
-    try{ DATA = await unlock(saved); showList(); }
-    catch(e){ sessionStorage.removeItem("pb_code"); }
-  }
+  if (saved) { try { DATA = await unlock(saved); renderApp(); } catch (e) { sessionStorage.removeItem("pb_code"); } }
 })();
+
 </script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
 </body>
