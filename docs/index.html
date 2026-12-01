@@ -92,6 +92,10 @@ main{max-width:900px; margin:0 auto; padding:12px 10px 32px;}
 .listtab.on{background:var(--navy); color:#fff;}
 .listtab .tabn{font-weight:600; opacity:.75; font-size:.88rem;}
 .subblock{margin-top:7px; background:#eef7ee; border:1px solid #bfe3bf; border-radius:9px; padding:7px 10px; font-size:.87rem;}
+.emailwrap{margin-top:8px;}
+.emailwrap summary{cursor:pointer; font-weight:600; color:var(--navy); padding:6px 0; font-size:.95rem;}
+.emailbox{background:#fff; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font-size:.92rem;}
+.emailbox pre{white-space:pre-wrap; font:inherit; margin:8px 0 0;}
 .subblock .amt{font-size:1.05rem;}
 .bigbanner{margin-top:12px; border-radius:12px; padding:14px 16px; font-size:1.3rem; font-weight:800; color:#fff; background:var(--navy); line-height:1.25;}
 .bigbanner .bbk{display:block; font-size:.78rem; font-weight:700; letter-spacing:.14em; opacity:.85; margin-bottom:2px;}
@@ -222,6 +226,18 @@ footer{color:var(--gray); font-size:.8rem; text-align:center; padding:18px 10px 
 let DATA = null, CURRENT = null;
 /* Pending and Submitted are separate lists (Sanjay, 2026-11-29). */
 let LIST_TAB = "pending";
+function escH(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+function subEmailHTML(j){
+  const e = j.submitted && j.submitted.email;
+  if(!e) return "";
+  const when = (j.submitted.date || "") + (j.submitted.time ? " · " + j.submitted.time : "");
+  return `<details class="emailwrap"><summary>\u{1F4E7} Submission email${when ? " — " + escH(when) : ""}</summary><div class="emailbox">` +
+    (e.from ? `<div><b>From:</b> ${escH(e.from)}</div>` : "") +
+    (e.to ? `<div><b>To:</b> ${escH(e.to)}</div>` : "") +
+    (e.subject ? `<div><b>Subject:</b> ${escH(e.subject)}</div>` : "") +
+    `<pre>${escH(e.body || "")}</pre></div></details>`;
+}
+
 function setListTab(t){
   LIST_TAB = t;
   $("panel-pending").style.display = t === "pending" ? "" : "none";
@@ -298,7 +314,7 @@ function cardFor(j, i){
   if(j.lights) bits.push(fmt(j.lights) + " lights");
   if(oc) bits.push(oc + " outlets");
   let stat = "";
-  if(j.submitted) stat = "Submitted " + (j.submitted.date || "") + (j.submitted.how ? " · " + String(j.submitted.how).split(" — ")[0] : "");
+  if(j.submitted) stat = "Submitted " + (j.submitted.date || "") + (j.submitted.time ? " · " + j.submitted.time : "") + (j.submitted.how ? " · " + String(j.submitted.how).split(" — ")[0] : "");
   else if(j.waiting_on) stat = "Waiting: " + j.waiting_on;
   else stat = j.status || "";
   if(stat) bits.push(stat);
@@ -431,7 +447,7 @@ function showJob(i){
     <div style="color:var(--gray)">${j.address}</div>
     ${j.client_logo?`<div class="joblogo"><img class="clientlogo" src="${j.client_logo}" alt="${j.client} logo"><div><b>${j.client}</b><br><span style="color:var(--gray);font-size:.9rem">Builder / client</span></div></div>`:""}
     <div style="margin-top:4px"><b>Client:</b> ${j.client}<br><b>Contact:</b> ${j.contact}<br><b>Permit:</b> ${j.permit}</div>
-    ${j.submitted ? `<div class="bigbanner sub"><span class="bbk">SUBMITTED</span>${j.submitted.amount ? `<b>${j.submitted.amount}</b> · ` : ""}${j.submitted.date || ""}${j.submitted.how ? ` · ${j.submitted.how}` : ""}</div>` : (j.due_label ? `<div class="bigbanner ${dueClass(j)}"><span class="bbk">DUE</span>${j.due_label}</div>` : "")}
+    ${j.submitted ? `<div class="bigbanner sub"><span class="bbk">SUBMITTED</span>${j.submitted.amount ? `<b>${j.submitted.amount}</b> · ` : ""}${j.submitted.date || ""}${j.submitted.time ? ` · ${j.submitted.time}` : ""}${j.submitted.how ? ` · ${j.submitted.how}` : ""}</div>` : (j.due_label ? `<div class="bigbanner ${dueClass(j)}"><span class="bbk">DUE</span>${j.due_label}</div>` : "")}
     <div class="tiles">
       <div class="tile"><div class="n">${j.sf_living}</div><div class="l">Living SF</div></div>
       <div class="tile"><div class="n">${j.sf_roof}</div><div class="l">Under Roof SF</div></div>
@@ -446,7 +462,7 @@ function showJob(i){
     <button class="exportbtn" id="exportbtn">⬇ Export PDF bid sheet</button>
     <div class="panel" style="border-left:6px solid var(--gold)"><h3>Bid status</h3>
       ${statusLinesHTML(j)}
-      ${j.submitted ? `<div class="subblock"><b>Submitted</b> ${j.submitted.date || ""}${j.submitted.how ? ` · ${j.submitted.how}` : ""}${j.submitted.amount ? ` · <b class="amt">${j.submitted.amount}</b>` : ""}${j.submitted.proof ? `<br>Proof: ${j.submitted.proof}` : ""}</div>` : ""}</div>
+      ${j.submitted ? `<div class="subblock"><b>Submitted</b> ${j.submitted.date || ""}${j.submitted.time ? ` · ${j.submitted.time}` : ""}${j.submitted.how ? ` · ${j.submitted.how}` : ""}${j.submitted.amount ? ` · <b class="amt">${j.submitted.amount}</b>` : ""}${j.submitted.proof ? `<br>Proof: ${j.submitted.proof}` : ""}${subEmailHTML(j)}</div>` : ""}</div>
     <div class="panel"><h3>Special notes — for bidding</h3>
       <ul class="clean">${(j.special_notes||[]).map(n => `<li>${n}</li>`).join("")}</ul></div>
     <div class="panel"><h3>Lights — breakdown</h3>${rowsHTML(j.lights_breakdown)}</div>
