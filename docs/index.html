@@ -55,6 +55,11 @@ main{display:grid;grid-template-columns:460px minmax(0,1fr);gap:18px;padding:0 2
 .entry .dt{font-family:'Plex Mono';font-weight:600;color:var(--navy);font-size:13.5px}
 .entry .dt.red{color:#b3232a}.entry .dt.amber{color:#9a6200}
 .entry .am{font-family:'Plex Mono';font-weight:600;color:#1f7a4d;font-size:14.5px;white-space:nowrap}
+.entry .ttag{display:inline-block;vertical-align:2px;background:var(--navy);color:#fff;font-family:'Barlow SC';font-weight:700;font-size:11.5px;letter-spacing:.07em;padding:2px 7px;border-radius:3px;margin-left:8px}
+.entry .pl{display:inline-block;background:#e9eef8;color:var(--navy);border:1px solid #c9d2e4;border-radius:3px;font-family:'Barlow SC';font-weight:700;font-size:12px;letter-spacing:.05em;padding:2px 8px;margin-top:5px}
+.entry .pl.hot{background:#f7e3bd;border-color:var(--gold);color:#7a5410}
+.entry .dt.due{font-size:14.5px}
+.entry .dt .duelab{font-weight:700;letter-spacing:.04em}
 .listfoot{text-align:center;color:var(--navy);font-weight:600;font-size:14px;padding:11px 0 5px;border-top:1px solid var(--line)}
 details.closedwrap summary{cursor:pointer;list-style:none}
 .sheet{display:flex;align-items:stretch;min-width:0;overflow:hidden}
@@ -275,6 +280,13 @@ function fmtDateShort(iso){
   const MN = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   return MN[parseInt(m[2], 10) - 1] + " " + parseInt(m[3], 10) + ", " + m[1];
 }
+function pipelineOf(j){
+  if(j.pipeline) return j.pipeline;
+  if(j.status === "Won") return "Won";
+  if(j.status === "Lost") return "Lost";
+  if(j.status === "Submitted") return "Bid sent";
+  return "";
+}
 function statusLinesHTML(j){
   const rows = [];
   if(j.takeoff_date) rows.push(["Takeoff date", fmtDateShort(j.takeoff_date)]);
@@ -365,16 +377,43 @@ function visible(j){
   if (q && !(j.project + ' ' + j.client + ' ' + (j.contact || '')).toLowerCase().includes(q)) return false;
   return true;
 }
-function entryHTML(j){
+function jobTrades(j){
+  const t = (j.trade || '').toLowerCase();
+  const e = /electric/.test(t), h = /hvac/.test(t);
+  if (e && h) return [{ key: 'elec', label: 'ELECTRICAL' }, { key: 'hvac', label: 'HVAC' }];
+  if (t === 'both') return [{ key: 'elec', label: 'ELECTRICAL' }, { key: 'hvac', label: 'HVAC' }];
+  if (h) return [{ key: 'hvac', label: 'HVAC' }];
+  if (e) return [{ key: 'elec', label: 'ELECTRICAL' }];
+  return [{ key: 'other', label: (j.trade || '').toUpperCase() }];
+}
+function entryHTML(j, trade){
   const g = grp(j);
   let dt = '', am = '';
   if (g === 'pending'){ dt = j.due_et ? fmtDueShort(j) : (j.due_label || 'No due date'); }
   else { dt = (j.status === 'Submitted' ? 'Submitted ' : j.status + ' ') + ((j.submitted && j.submitted.date) || ''); am = (j.submitted && j.submitted.amount) || ''; }
   if (g === 'pending' && j.price) am = money(savedPrices[j.id] && savedPrices[j.id].total != null ? savedPrices[j.id].total : j.price.total);
-  const sub = [j.client, j.trade, (typeof j.sf_living === 'number' ? fmt(j.sf_living) + ' SF' : '')].filter(Boolean).join(' · ');
-  return `<div class="entry ${SELECTED && j.id === SELECTED.id ? 'sel' : ''}" data-id="${j.id}">
-    <div class="nm">${escH(j.project)}</div><div class="sb">${escH(sub)}</div>
-    <div class="du"><span class="dt ${g === 'pending' ? dueClass(j) : ''}">${escH(dt)}</span><span class="am">${escH(am)}</span></div></div>`;
+  let subParts = [j.client, (typeof j.sf_living === 'number' ? fmt(j.sf_living) + ' SF' : '')];
+  let tag = '';
+  if (trade){
+    tag = `<span class="ttag">${trade.label}</span>`;
+    const chk = trade.key === 'elec' ? j.elec_check : trade.key === 'hvac' ? j.hvac_check : '';
+    if (chk) subParts.push((trade.key === 'elec' ? 'Electrical' : 'HVAC') + ' check in');
+    if (g !== 'pending' && trade.key !== 'elec') am = ''; /* submitted amount on file belongs to the first (electrical) quote */
+  } else {
+    subParts.splice(1, 0, j.trade);
+  }
+  const sub = subParts.filter(Boolean).join(' · ');
+  const pl = pipelineOf(j);
+  const plChip = (pl === 'Bid under client review' || pl === 'Client likes it, waiting to start')
+    ? `<div><span class="pl${pl === 'Client likes it, waiting to start' ? ' hot' : ''}">${escH(pl === 'Bid under client review' ? 'UNDER CLIENT REVIEW' : 'CLIENT LIKES IT — WAITING TO START')}</span></div>` : '';
+  const dtHTML = g === 'pending' ? `<span class="duelab">DUE </span>${escH(dt)}` : escH(dt);
+  return `<div class="entry ${SELECTED && j.id === SELECTED.id ? 'sel' : ''}" data-id="${j.id}"${trade ? ` data-trade="${trade.key}"` : ''}>
+    <div class="nm">${escH(j.project)}${tag}</div><div class="sb">${escH(sub)}</div>
+    <div class="du"><span class="dt ${g === 'pending' ? 'due ' + dueClass(j) : ''}">${dtHTML}</span><span class="am">${escH(am)}</span></div>${plChip}</div>`;
+}
+function entriesFor(j){
+  const ts = jobTrades(j);
+  return ts.length > 1 ? ts.map(t => entryHTML(j, t)) : [entryHTML(j)];
 }
 function renderList(){
   const js = sortedJobs().filter(visible);
@@ -384,10 +423,11 @@ function renderList(){
   groups.forEach(([g, label]) => {
     const rows = js.filter(j => grp(j) === g);
     if (!rows.length) return;
+    const entries = rows.flatMap(entriesFor);
     if (g === 'closed' && !filtering){
-      parts.push(`<details class="closedwrap"><summary class="grp">${label} — ${rows.length} ▾</summary>${rows.map(entryHTML).join('')}</details>`);
+      parts.push(`<details class="closedwrap"><summary class="grp">${label} — ${entries.length} ▾</summary>${entries.join('')}</details>`);
     } else {
-      parts.push(`<div class="grp">${label} — ${rows.length}</div>` + rows.map(entryHTML).join(''));
+      parts.push(`<div class="grp">${label} — ${entries.length}</div>` + entries.join(''));
     }
   });
   $("list").innerHTML = parts.join('') || '<div class="grp">No bids match.</div>';
@@ -452,6 +492,11 @@ function timelineHTML(j){
     if (j.last_synced) items.push(['Last synced', j.last_synced]);
   }
   let out = items.map(t => `<div class="tlitem"><span class="sq"></span><div><div class="when">${escH(t[0])}</div><div class="what">${escH(t[1])}</div></div></div>`).join('');
+  const extra = [];
+  const pl = pipelineOf(j);
+  if (pl) extra.push(['Pipeline', pl + (j.pipeline_evidence && j.pipeline_evidence.reply_date ? ' — GC replied ' + fmtDateShort(j.pipeline_evidence.reply_date) + (j.pipeline_evidence.reply_from ? ' (' + j.pipeline_evidence.reply_from + ')' : '') + '.' : '')]);
+  if ((j.addenda || []).length) extra.push(['Addenda', j.addenda.map(a => (a.label || 'Addendum') + ' — received ' + fmtDateShort(a.date_received) + '.').join(' ')]);
+  out += extra.map(t => `<div class="tlitem"><span class="sq"></span><div><div class="when">${escH(t[0])}</div><div class="what">${escH(t[1])}</div></div></div>`).join('');
   if (j.submitted) out += subEmailHTML(j);
   if (!(j.f_timeline || []).length && (j.notes || []).length) out += j.notes.map(n => `<div class="tlitem"><span class="sq"></span><div><div class="when">NOTE</div><div class="what">${escH(n)}</div></div></div>`).join('');
   if ((j.open_questions || []).length) out += `<div class="cnote"><b>OPEN QUESTIONS</b>&nbsp; ${j.open_questions.map(escH).join(' · ')}</div>`;
